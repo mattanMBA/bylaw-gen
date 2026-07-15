@@ -1,0 +1,124 @@
+# Global settings and company-name questions.
+# These are either used throughout the document (company_name) or gate the
+# wording of multiple later chapters (par-value, CEO, majority thresholds).
+# See docs/recon_report.md items 1, 4, 6-11, 39, 68 and docs/architecture.md section 4.
+
+- id: company_name
+  category: b
+  chapter: "cover"
+  order: 10
+  global: true
+  type: text
+  label_he: "מה שם החברה (בעברית)?"
+  help_he: ""
+  legal_ref: "סעיף 18 לחוק"
+  required: true
+  depends_on: []
+  affects: ["company_name"]
+
+- id: company_name_secondary
+  category: c
+  chapter: "2"
+  order: 20
+  global: true
+  type: text
+  label_he: "האם לחברה שם רשמי נוסף (באנגלית או בערבית)? אם כן, מה השם? השאירו ריק אם אין."
+  help_he: ""
+  legal_ref: null
+  required: false
+  depends_on: []
+  affects: ["company_name_secondary"]
+
+- id: share_capital_par_value
+  category: a
+  chapter: "4"
+  order: 30
+  global: true
+  type: select
+  label_he: "האם למניות החברה יהיה ערך נקוב?"
+  help_he: "בחירה זו משפיעה על ניסוח פרקים 5 (אחריות בעלי מניות), 11 (העברת מניות) ו-36 (דיבידנדים)."
+  legal_ref: "סעיפים 33, 18, 34 לחוק"
+  options:
+    - { value: "par", label_he: "כן, למניות יהיה ערך נקוב" }
+    - { value: "no_par", label_he: "לא, המניות יהיו ללא ערך נקוב" }
+  default: "par"
+  required: true
+  depends_on: []
+  affects: ["share_capital_par_value"]
+
+- id: ceo_appointed
+  category: c
+  chapter: "14"
+  order: 40
+  global: true
+  type: boolean
+  label_he: "האם החברה תמנה מנכ\"ל?"
+  help_he: "בחירה זו משפיעה על ניסוח פרקים 24 (דירקטוריון), 26 (סמכויות הדירקטוריון), 28 (יו\"ר הדירקטוריון) ו-33 (המנהל הכללי)."
+  legal_ref: null
+  warning_he: "התקנון מבוסס על מינוי מנכ\"ל יחיד. אם ברצונכם למנות יותר ממנכ\"ל אחד (מנכ\"לים משותפים), בתקנון הסופי יתווסף כאן סימון (הערה), ומומלץ לפנות לעורך דין להתאמת התקנון בהמשך."
+  default: true
+  required: true
+  depends_on: []
+  affects: ["ceo_appointed"]
+
+- id: default_majority_type
+  category: e
+  chapter: "23"
+  order: 50
+  global: true
+  type: select
+  label_he: "מהו הרוב הנדרש כברירת מחדל לקבלת החלטות באסיפה הכללית?"
+  help_he: "רוב זה חל כברירת מחדל על רוב ההחלטות באסיפה הכללית לאורך התקנון, אלא אם נקבע רוב אחר במפורש לעניין ספציפי."
+  legal_ref: "סעיף 85 לחוק"
+  options:
+    - { value: "ordinary", label_he: "רוב רגיל (מעל 50%)" }
+    - { value: "custom", label_he: "אחוז אחר" }
+  default: "ordinary"
+  required: true
+  depends_on: []
+  affects: ["default_majority_pct"]
+
+- id: default_majority_custom_pct
+  category: e
+  chapter: "23"
+  order: 51
+  global: true
+  type: number
+  label_he: "מהו אחוז הרוב הנדרש כברירת מחדל?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "default_majority_type", op: "eq", value: "custom" }
+  affects: ["default_majority_pct"]
+
+- id: capital_change_majority_type
+  category: e
+  chapter: "6"
+  order: 60
+  global: true
+  type: select
+  label_he: "מהו הרוב הנדרש לשינויים בהון המניות של החברה (הגדלה, ביטול, פיצול, הפחתה)?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "ordinary", label_he: "רוב רגיל (מעל 50%)" }
+    - { value: "custom", label_he: "אחוז אחר" }
+  default: "ordinary"
+  required: true
+  depends_on: []
+  affects: ["capital_change_majority_pct"]
+
+- id: capital_change_majority_custom_pct
+  category: e
+  chapter: "6"
+  order: 61
+  global: true
+  type: number
+  label_he: "מהו אחוז הרוב הנדרש לשינויים בהון המניות?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "capital_change_majority_type", op: "eq", value: "custom" }
+  affects: ["capital_change_majority_pct"]

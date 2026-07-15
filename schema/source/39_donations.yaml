@@ -1,0 +1,64 @@
+# Chapter 39 — Donations. See docs/recon_report.md items 110-111.
+
+- id: donation_cap_type
+  category: a
+  chapter: "39"
+  order: 3900
+  global: false
+  type: select
+  label_he: "כיצד להגביל את סכום התרומות השנתי של החברה?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "fixed_amount", label_he: "סכום קבוע בשקלים" }
+    - { value: "reasonable_amount_generic", label_he: "ניסוח כללי: \"סכום סביר\", ללא סכום קבוע" }
+  default: "fixed_amount"
+  required: true
+  depends_on: []
+  affects: ["donation_cap_type"]
+
+- id: donation_cap_amount
+  category: b
+  chapter: "39"
+  order: 3901
+  global: false
+  type: number
+  label_he: "מהו הסכום השנתי המרבי (בשקלים) שהחברה רשאית לתרום?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "donation_cap_type", op: "eq", value: "fixed_amount" }
+  affects: ["donation_cap_amount"]
+
+- id: donation_approval_organ
+  category: c
+  chapter: "39"
+  order: 3910
+  global: false
+  type: select
+  label_he: "מי יאשר תרומות ויקבע את סכומן?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "board", label_he: "הדירקטוריון (ברירת המחדל)" }
+    - { value: "general_meeting", label_he: "האסיפה הכללית" }
+    - { value: "split", label_he: "חלוקה בין אורגנים שונים (אחד מאשר את התרומה, אחר קובע את הסכום)" }
+  default: "board"
+  required: true
+  depends_on: []
+  affects: ["donation_approval_organ"]
+
+- id: donation_approval_split_text
+  category: b
+  chapter: "39"
+  order: 3911
+  global: false
+  type: text
+  label_he: "פרטו את חלוקת הסמכויות בין האורגנים."
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "donation_approval_organ", op: "eq", value: "split" }
+  affects: ["donation_approval_split_text"]

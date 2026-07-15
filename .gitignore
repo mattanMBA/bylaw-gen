@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local secrets/config -- copy frontend/config.example.php to config.php
+frontend/config.php
+
+# Runtime-only, not committed
+frontend/storage/
+*.log
+
+# Random QA runs (tests/random_run.py output)
+backend/tests/output/

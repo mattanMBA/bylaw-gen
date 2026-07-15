@@ -1,0 +1,92 @@
+# Chapter 30 — Board meeting conduct. See docs/recon_report.md items 89-92.
+# board_minutes_custom_rules (item 91) is defined here as global: true
+# because the identical phrase/decision recurs in ch.31 (item 95) -- not
+# asked twice, see 31_board_voting.yaml.
+
+- id: remote_board_meetings_excluded
+  category: c
+  chapter: "30"
+  order: 3000
+  global: false
+  type: boolean
+  label_he: "האם לשלול את האפשרות לקיים ישיבות דירקטוריון באמצעי תקשורת (מרחוק)?"
+  help_he: "ברירת המחדל על-פי חוק היא שמותר, אלא אם נשלל הדבר במפורש בתקנון."
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["remote_board_meetings_excluded"]
+
+- id: written_board_resolutions_excluded
+  category: c
+  chapter: "30"
+  order: 3010
+  global: false
+  type: boolean
+  label_he: "האם לשלול את האפשרות לקבל החלטות דירקטוריון בכתב, ללא התכנסות בפועל?"
+  help_he: "ברירת המחדל על-פי חוק היא שמותר, אלא אם נשלל הדבר במפורש בתקנון."
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["written_board_resolutions_excluded"]
+
+- id: board_minutes_custom_rules
+  category: c
+  chapter: "30"
+  order: 3020
+  global: true
+  type: boolean
+  label_he: "האם לקבוע כללים מיוחדים לניסוח פרוטוקולים של ישיבות דירקטוריון?"
+  help_he: ""
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["board_minutes_custom_rules"]
+
+- id: board_minutes_custom_rules_text
+  category: b
+  chapter: "30"
+  order: 3021
+  global: true
+  type: text
+  label_he: "מהם הכללים הרצויים לניסוח הפרוטוקולים?"
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "board_minutes_custom_rules", op: "eq", value: true }
+  affects: ["board_minutes_custom_rules_text"]
+
+- id: board_quorum_mode
+  category: a
+  chapter: "30"
+  order: 3030
+  global: false
+  type: select
+  label_he: "מהו המניין החוקי הנדרש לישיבת דירקטוריון?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "majority_present", label_he: "רוב חברי הדירקטוריון (ברירת המחדל)" }
+    - { value: "specific_directors_required", label_he: "נוכחות חובה של דירקטורים מסוימים" }
+  default: "majority_present"
+  required: true
+  depends_on: []
+  affects: ["board_quorum_mode"]
+
+- id: board_quorum_specific_directors_text
+  category: b
+  chapter: "30"
+  order: 3031
+  global: false
+  type: text
+  label_he: "אילו דירקטורים חייבים להיות נוכחים?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "board_quorum_mode", op: "eq", value: "specific_directors_required" }
+  affects: ["board_quorum_specific_directors_text"]

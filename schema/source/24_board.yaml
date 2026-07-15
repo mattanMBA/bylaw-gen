@@ -1,0 +1,182 @@
+# Chapter 24 — Board of directors (director-appointment mechanism is the
+# second major structural chapter after ch.4/ch.14 -- feeds ch.15 item 48
+# and ch.16 item 51 via director_appointment_mechanism).
+# See docs/recon_report.md items 69-77.
+
+- id: director_count_setter
+  category: a
+  chapter: "24"
+  order: 2400
+  global: false
+  type: select
+  label_he: "מי יקבע את מספר חברי הדירקטוריון?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "general_meeting", label_he: "האסיפה הכללית (ברירת המחדל)" }
+    - { value: "board", label_he: "הדירקטוריון עצמו" }
+  default: "general_meeting"
+  required: true
+  depends_on: []
+  affects: ["director_count_setter"]
+
+- id: max_director_count
+  category: b
+  chapter: "24"
+  order: 2401
+  global: false
+  type: number
+  label_he: "מהו מספר חברי הדירקטוריון המרבי? (המינימום על-פי חוק הוא 1)"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on: []
+  affects: ["max_director_count"]
+
+- id: director_appointment_mechanism
+  category: a
+  chapter: "24"
+  order: 2410
+  global: true
+  type: select
+  label_he: "כיצד ימונו הדירקטורים?"
+  help_he: "בחירה זו משפיעה על ניסוח פרקים 15 ו-16 (סמכות האסיפה למנות דירקטורים)."
+  legal_ref: null
+  options:
+    - { value: "annual_meeting_only", label_he: "מינוי באסיפה השנתית בלבד (ברירת המחדל)" }
+    - { value: "other_mechanism", label_he: "מנגנון מינוי אחר" }
+    - { value: "combined", label_he: "שילוב של כמה מנגנונים" }
+  default: "annual_meeting_only"
+  required: true
+  depends_on: []
+  affects: ["director_appointment_mechanism"]
+
+- id: director_appointment_mechanism_details
+  category: b
+  chapter: "24"
+  order: 2411
+  global: false
+  type: text
+  label_he: "פרטו את מנגנון/מנגנוני המינוי הרצויים."
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "director_appointment_mechanism", op: "in", value: ["other_mechanism", "combined"] }
+  affects: ["director_appointment_mechanism_details"]
+
+- id: deferred_director_appointment_clause_included
+  category: c
+  chapter: "24"
+  order: 2420
+  global: false
+  type: boolean
+  label_he: "האם לדרוש הודעה מוקדמת (בין 48 שעות ל-42 יום לפני האסיפה השנתית) לפני הצעת מועמד למשרת דירקטור?"
+  help_he: "תיקון לאחר בדיקה נוספת בתבנית: סעיף זה (24.4 במסמך המקור) עוסק בדרישת הודעה מוקדמת להצעת מועמדות לדירקטורים, לא במועד תחילת כהונה עתידי כפי שתואר בטעות בסבב הראשון."
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["deferred_director_appointment_clause_included"]
+
+- id: corporate_entity_as_director_allowed
+  category: c
+  chapter: "24"
+  order: 2430
+  global: false
+  type: boolean
+  label_he: "האם תאגיד (ולא רק אדם פרטי) יהיה כשיר לכהן כדירקטור בחברה?"
+  help_he: ""
+  legal_ref: null
+  default: true
+  required: true
+  depends_on: []
+  affects: ["corporate_entity_as_director_allowed"]
+
+- id: director_dismissal_mechanism
+  category: a
+  chapter: "24"
+  order: 2440
+  global: false
+  type: select
+  label_he: "מי רשאי לפטר דירקטור?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "appointer_only", label_he: "מי שמינה את הדירקטור - רשאי לפטרו (ברירת המחדל)" }
+    - { value: "board_can_dismiss_any", label_he: "הדירקטוריון רשאי לפטר גם דירקטורים שלא הוא מינה" }
+  default: "appointer_only"
+  required: true
+  depends_on: []
+  affects: ["director_dismissal_mechanism"]
+
+- id: absence_termination_included
+  category: c
+  chapter: "24"
+  order: 2450
+  global: false
+  type: boolean
+  label_he: "האם לקבוע שכהונת דירקטור תסתיים אוטומטית עקב היעדרות ממושכת מישיבות דירקטוריון (מעבר לעילות הסיום המחייבות על-פי חוק)?"
+  help_he: ""
+  legal_ref: null
+  default: true
+  required: true
+  depends_on: []
+  affects: ["absence_termination_included"]
+
+- id: absence_consecutive_meetings
+  category: b
+  chapter: "24"
+  order: 2451
+  global: false
+  type: number
+  label_he: "לאחר כמה ישיבות רצופות שהדירקטור נעדר מהן תסתיים כהונתו?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "absence_termination_included", op: "eq", value: true }
+  affects: ["absence_consecutive_meetings"]
+
+- id: absence_meetings_per_year
+  category: b
+  chapter: "24"
+  order: 2452
+  global: false
+  type: number
+  label_he: "לחלופין, לאחר כמה ישיבות במהלך שנה אחת (לא בהכרח רצופות) תסתיים כהונתו?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "absence_termination_included", op: "eq", value: true }
+  affects: ["absence_meetings_per_year"]
+
+- id: board_may_convene_meeting_to_fill_vacancies
+  category: c
+  chapter: "24"
+  order: 2460
+  global: false
+  type: boolean
+  label_he: "האם לאפשר לדירקטוריון לכנס אסיפה כללית מיוחדת לשם מינוי דירקטורים נוספים, במקרה של מחסור בדירקטורים?"
+  help_he: ""
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["board_may_convene_meeting_to_fill_vacancies"]
+
+- id: alternate_directors_allowed
+  category: c
+  chapter: "24"
+  order: 2470
+  global: false
+  type: boolean
+  label_he: "האם לאפשר מינוי דירקטורים חליפים?"
+  help_he: "כברירת מחדל על-פי חוק, לא ניתן למנות דירקטור חליף, דירקטור מכהן כחליף, או פסול-כהונה כחליף, אלא אם הותר הדבר במפורש בתקנון."
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["alternate_directors_allowed"]

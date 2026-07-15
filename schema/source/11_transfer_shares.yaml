@@ -1,0 +1,67 @@
+# Chapter 11 — Transfer & delivery of shares. See docs/recon_report.md items 31-35.
+#
+# Item 31 (the share-transfer-deed form) is deliberately NOT a questionnaire
+# item. It's a per-transaction form embedded in the bylaws for future use
+# (whenever an actual share transfer happens later) — transferor/transferee
+# names, consideration, share numbers, date and witnesses can't be known at
+# drafting time. In the generated document these fields stay as literal blank
+# lines for future manual completion, exactly as in the source template. Only
+# the company name and the par-value-dependent phrasing (from
+# share_capital_par_value in 00_global.yaml) are auto-filled by the generator.
+
+- id: restate_transfer_conditions_in_deed
+  category: c
+  chapter: "11"
+  order: 1100
+  global: false
+  type: boolean
+  label_he: "האם לשלב את תנאי ההגבלה על העברת מניות (שנקבעו בפרק 9) גם בנוסח שטר העברת המניות עצמו?"
+  help_he: ""
+  legal_ref: null
+  default: true
+  required: true
+  depends_on:
+    - { field: "transfer_restriction_included", op: "eq", value: true }
+  affects: ["restate_transfer_conditions_in_deed"]
+
+- id: transfer_decision_notice_days
+  category: b
+  chapter: "11"
+  order: 1101
+  global: false
+  type: number
+  label_he: "תוך כמה ימים מקבלת שטר ההעברה על החברה להודיע למעביר על החלטתה?"
+  help_he: ""
+  legal_ref: null
+  default: 21
+  required: true
+  depends_on: []
+  affects: ["transfer_decision_notice_days"]
+
+- id: transfer_response_days
+  category: b
+  chapter: "11"
+  order: 1102
+  global: false
+  type: number
+  label_he: "תוך כמה ימים על החברה להשיב למעביר לגבי בקשת ההעברה?"
+  help_he: ""
+  legal_ref: null
+  default: 60
+  required: true
+  depends_on: []
+  affects: ["transfer_response_days"]
+
+- id: instrument_destruction_years
+  category: b
+  chapter: "11"
+  order: 1103
+  global: false
+  type: number
+  label_he: "לאחר כמה שנים ניתן להשמיד שטרי העברה ותעודות מניה שבוטלו?"
+  help_he: ""
+  legal_ref: null
+  default: 3
+  required: true
+  depends_on: []
+  affects: ["instrument_destruction_years"]

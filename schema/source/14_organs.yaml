@@ -1,0 +1,167 @@
+# Chapter 14 — Company organs & powers.
+# The main global setting (CEO appointed) lives in 00_global.yaml
+# (id: ceo_appointed). Veto rights (item 41) reuse veto_rights_exist /
+# veto_rights_reference from 06_capital_changes.yaml — not duplicated here.
+# See docs/recon_report.md items 40, 42-45.
+
+- id: additional_organs_defined
+  category: c
+  chapter: "14"
+  order: 1400
+  global: false
+  type: boolean
+  label_he: "האם להגדיר בתקנון אורגנים/תפקידי-משרה נוספים בחברה (מעבר לדירקטוריון, האסיפה הכללית, ויו\"ר הדירקטוריון/מנכ\"ל אם נבחרו)? למשל: סמנכ\"ל כספים, מזכיר החברה, חשב, יועץ משפטי."
+  help_he: ""
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["additional_organs_defined"]
+
+- id: additional_organs_list
+  category: b
+  chapter: "14"
+  order: 1401
+  global: false
+  type: text
+  label_he: "אילו אורגנים/תפקידים נוספים, ומהן סמכויותיהם בקצרה?"
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לגבי ניסוח מדויק של סמכויות האורגן החדש בהמשך."
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "additional_organs_defined", op: "eq", value: true }
+  affects: ["additional_organs_list"]
+
+- id: residual_authority_organ
+  category: a
+  chapter: "14"
+  order: 1410
+  global: false
+  type: select
+  label_he: "כאשר סמכות מסוימת אינה מוקנית במפורש לאורגן כלשהו בתקנון, לאיזה אורגן תהיה הסמכות השיורית?"
+  help_he: "אפשרות \"מנכ\"ל\" רלוונטית רק אם החברה תמנה מנכ\"ל."
+  legal_ref: null
+  options:
+    - { value: "board", label_he: "הדירקטוריון (ברירת המחדל)" }
+    - { value: "general_meeting", label_he: "האסיפה הכללית" }
+    - { value: "ceo", label_he: "המנכ\"ל" }
+  default: "board"
+  required: true
+  depends_on: []
+  affects: ["residual_authority_organ"]
+
+- id: authority_delegation_clause_included
+  category: c
+  chapter: "14"
+  order: 1420
+  global: false
+  type: boolean
+  label_he: "האם לכלול בתקנון סעיף המאפשר האצלת סמכויות בין אורגני החברה (למשל, מהאסיפה הכללית לדירקטוריון)?"
+  help_he: ""
+  legal_ref: null
+  default: true
+  required: true
+  depends_on: []
+  affects: ["authority_delegation_clause_included"]
+
+- id: authority_clawback_included
+  category: c
+  chapter: "14"
+  order: 1430
+  global: false
+  type: boolean
+  label_he: "האם לכלול מנגנון המאפשר לאסיפה הכללית ליטול סמכויות מאורגן אחר, לעניין ספציפי ולתקופה מוגבלת?"
+  help_he: ""
+  warning_he: "לנטילת סמכויות מאורגן אחר עשויות להיות השלכות משמעותיות על ניהול החברה — בתקנון הסופי יתווסף כאן סימון (הערה), ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["authority_clawback_included"]
+
+- id: authority_clawback_organ
+  category: b
+  chapter: "14"
+  order: 1431
+  global: false
+  type: text
+  label_he: "מאיזה אורגן ניתן יהיה ליטול סמכויות?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "authority_clawback_included", op: "eq", value: true }
+  affects: ["authority_clawback_organ"]
+
+- id: authority_clawback_matter
+  category: b
+  chapter: "14"
+  order: 1432
+  global: false
+  type: text
+  label_he: "לעניין אילו נושאים ניתן יהיה ליטול סמכויות?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "authority_clawback_included", op: "eq", value: true }
+  affects: ["authority_clawback_matter"]
+
+- id: authority_clawback_duration
+  category: b
+  chapter: "14"
+  order: 1433
+  global: false
+  type: text
+  label_he: "למשך איזו תקופה ניתן יהיה ליטול את הסמכות?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "authority_clawback_included", op: "eq", value: true }
+  affects: ["authority_clawback_duration"]
+
+- id: board_ceo_clawback_included
+  category: c
+  chapter: "14"
+  order: 1440
+  global: false
+  type: boolean
+  label_he: "האם לאפשר לדירקטוריון ליטול סמכויות מהמנכ\"ל, לעניין ספציפי ולתקופה מוגבלת?"
+  help_he: ""
+  warning_he: "לנטילת סמכויות מהמנכ\"ל עשויות להיות השלכות משמעותיות על ניהול החברה — בתקנון הסופי יתווסף כאן סימון (הערה), ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  default: false
+  required: true
+  depends_on:
+    - { field: "ceo_appointed", op: "eq", value: true }
+  affects: ["board_ceo_clawback_included"]
+
+- id: board_ceo_clawback_matter
+  category: b
+  chapter: "14"
+  order: 1441
+  global: false
+  type: text
+  label_he: "לעניין אילו נושאים ניתן יהיה לדירקטוריון ליטול סמכויות מהמנכ\"ל?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "board_ceo_clawback_included", op: "eq", value: true }
+  affects: ["board_ceo_clawback_matter"]
+
+- id: board_ceo_clawback_duration
+  category: b
+  chapter: "14"
+  order: 1442
+  global: false
+  type: text
+  label_he: "למשך איזו תקופה?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "board_ceo_clawback_included", op: "eq", value: true }
+  affects: ["board_ceo_clawback_duration"]

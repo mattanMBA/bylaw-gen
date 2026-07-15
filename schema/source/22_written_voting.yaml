@@ -1,0 +1,36 @@
+# Chapter 22 — Written voting & position notices. See docs/recon_report.md item 66.
+# Cross-references ch.17 (item 54, §17.3 wording derived from this) and
+# ch.21 (prohibit_proxy_voting) — no separate handling needed there, the
+# docx template branches on written_voting_mechanism_adopted directly.
+
+- id: written_voting_mechanism_adopted
+  category: c
+  chapter: "22"
+  order: 2200
+  global: true
+  type: select
+  label_he: "האם לאמץ מנגנון הצבעה בכתב (הצבעה מראש בנושאים מסוימים, ללא נוכחות באסיפה)?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "none", label_he: "לא לאמץ מנגנון הצבעה בכתב (ברירת המחדל)" }
+    - { value: "full", label_he: "לאמץ באופן מלא" }
+    - { value: "partial", label_he: "לאמץ באופן חלקי (נושאים נבחרים בלבד)" }
+  default: "none"
+  required: true
+  depends_on: []
+  affects: ["written_voting_mechanism_adopted"]
+
+- id: written_voting_topics
+  category: b
+  chapter: "22"
+  order: 2201
+  global: false
+  type: text
+  label_he: "לאילו נושאים תחול הצבעה בכתב?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "written_voting_mechanism_adopted", op: "eq", value: "partial" }
+  affects: ["written_voting_topics"]

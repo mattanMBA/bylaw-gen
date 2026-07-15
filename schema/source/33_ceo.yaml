@@ -1,0 +1,57 @@
+# Chapter 33 — CEO. See docs/recon_report.md items 100-101.
+# Item 101 (additional officer roles like a chief business officer) reuses
+# additional_organs_defined / additional_organs_list from 14_organs.yaml --
+# not asked twice here. officer_appointment_mechanism below is a distinct
+# question: who holds the general power to appoint/dismiss the company's
+# other officers (as opposed to defining what those officer roles are).
+
+- id: ceo_appointment_mechanism
+  category: a
+  chapter: "33"
+  order: 3300
+  global: false
+  type: select
+  label_he: "כיצד ימונה המנכ\"ל?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "board_appoints", label_he: "הדירקטוריון ימנה את המנכ\"ל (ברירת המחדל)" }
+    - { value: "other_mechanism", label_he: "מנגנון מינוי אחר" }
+  default: "board_appoints"
+  required: true
+  depends_on:
+    - { field: "ceo_appointed", op: "eq", value: true }
+  affects: ["ceo_appointment_mechanism"]
+
+- id: ceo_appointment_mechanism_details
+  category: b
+  chapter: "33"
+  order: 3301
+  global: false
+  type: text
+  label_he: "פרטו את מנגנון המינוי הרצוי."
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "ceo_appointment_mechanism", op: "eq", value: "other_mechanism" }
+  affects: ["ceo_appointment_mechanism_details"]
+
+- id: officer_appointment_mechanism
+  category: a
+  chapter: "33"
+  order: 3310
+  global: false
+  type: select
+  label_he: "בנוסף למנהל הכללי עצמו, מי ימנה ויפטר את נושאי המשרה האחרים בחברה?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "board_appoints", label_he: "הדירקטוריון ימנה ויפטר את נושאי המשרה האחרים בחברה (ברירת המחדל)" }
+    - { value: "ceo_appoints", label_he: "המנהל הכללי ימנה ויפטר את נושאי המשרה האחרים בחברה" }
+  default: "board_appoints"
+  required: true
+  depends_on:
+    - { field: "ceo_appointed", op: "eq", value: true }
+  affects: ["officer_appointment_mechanism"]

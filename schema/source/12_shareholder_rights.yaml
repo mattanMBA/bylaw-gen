@@ -1,0 +1,17 @@
+# Chapter 12 — Shareholder rights. See docs/recon_report.md items 36-37.
+# Item 36 (mandatory board duty, cannot be contracted around) is not a
+# question at all and is not represented in the schema.
+
+- id: additional_shareholder_rights
+  category: c
+  chapter: "12"
+  order: 1200
+  global: false
+  type: text
+  label_he: "האם להוסיף זכויות נוספות לבעלי מניות מעבר לקבוע בתקנון? אם כן, פרטו. השאירו ריק אם אין."
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: "סעיף 183 לחוק"
+  required: false
+  depends_on: []
+  affects: ["additional_shareholder_rights"]

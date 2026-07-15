@@ -1,0 +1,37 @@
+# Chapter 23 — Decision-making at general meeting.
+# The default-majority global setting (item 68) lives in 00_global.yaml
+# (default_majority_type / default_majority_custom_pct). This file covers
+# item 67 only.
+
+- id: general_meeting_voting_method
+  category: a
+  chapter: "23"
+  order: 2300
+  global: false
+  type: select
+  label_he: "באיזה אופן תתקבלנה הצבעות באסיפה הכללית?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "standard", label_he: "לפי מספר קולות/מניות, כקבוע בחוק (ברירת המחדל)" }
+    - { value: "show_of_hands", label_he: "הרמת ידיים (כל בעל מניות נוכח - קול אחד)" }
+    - { value: "other", label_he: "שיטה אחרת" }
+  default: "standard"
+  required: true
+  depends_on: []
+  affects: ["general_meeting_voting_method"]
+
+- id: general_meeting_voting_method_other_text
+  category: b
+  chapter: "23"
+  order: 2301
+  global: false
+  type: text
+  label_he: "מהי שיטת ההצבעה הרצויה?"
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "general_meeting_voting_method", op: "eq", value: "other" }
+  affects: ["general_meeting_voting_method_other_text"]

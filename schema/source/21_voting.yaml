@@ -1,0 +1,49 @@
+# Chapter 21 — Voting at general meeting. See docs/recon_report.md items 62-65.
+# Item 64 (the proxy-voting form) is NOT a questionnaire item, same reasoning
+# as the ch.11 transfer deed: appointer/proxy names, share count/class, and
+# meeting type can't be known at drafting time. It stays as a blank form in
+# the output (with its 3 footnote instructions preserved), auto-filled only
+# with company name.
+
+- id: prohibit_proxy_voting
+  category: c
+  chapter: "21"
+  order: 2100
+  global: false
+  type: boolean
+  label_he: "האם לאסור על בעל מניה להצביע באמצעות שלוח (מיופה כוח), כך שיוכל להצביע רק בעצמו?"
+  help_he: ""
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["prohibit_proxy_voting"]
+
+- id: proxy_deposit_hours
+  category: b
+  chapter: "21"
+  order: 2101
+  global: false
+  type: number
+  label_he: "כמה שעות לפני מועד האסיפה יש להפקיד את כתב המינוי במשרדי החברה?"
+  help_he: ""
+  legal_ref: null
+  default: 48
+  required: true
+  depends_on:
+    - { field: "prohibit_proxy_voting", op: "eq", value: false }
+  affects: ["proxy_deposit_hours"]
+
+- id: exclude_remote_meetings
+  category: c
+  chapter: "21"
+  order: 2110
+  global: false
+  type: boolean
+  label_he: "האם לשלול את האפשרות לקיים אסיפה כללית באמצעי תקשורת (מרחוק)?"
+  help_he: "ברירת המחדל על-פי חוק היא שמותר לקיים אסיפה מרחוק, אלא אם נשללה אפשרות זו בתקנון."
+  legal_ref: "סעיף 77 לחוק"
+  default: false
+  required: true
+  depends_on: []
+  affects: ["exclude_remote_meetings"]

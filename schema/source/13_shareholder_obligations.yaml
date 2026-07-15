@@ -1,0 +1,15 @@
+# Chapter 13 — Shareholder obligations. See docs/recon_report.md item 38.
+
+- id: additional_shareholder_obligations
+  category: c
+  chapter: "13"
+  order: 1300
+  global: false
+  type: text
+  label_he: "האם להוסיף חובות נוספות לבעלי מניות מעבר לקבוע בתקנון? אם כן, פרטו. השאירו ריק אם אין."
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: "סעיף 183 לחוק"
+  required: false
+  depends_on: []
+  affects: ["additional_shareholder_obligations"]

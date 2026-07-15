@@ -1,0 +1,19 @@
+# Chapter 15 — General meeting powers. See docs/recon_report.md items 46-49.
+# Items 46-48 are NOT separate questions: they're wording that's fully
+# derived at generation time from other answers already collected --
+# 46 from auditor_fee_setter (ch.35), 47 from the merger-restriction choice
+# (ch.38), 48 from the director-appointment-mechanism choice (ch.24).
+
+- id: additional_general_meeting_topics
+  category: c
+  chapter: "15"
+  order: 1500
+  global: false
+  type: text
+  label_he: "האם להוסיף נושאים נוספים שההחלטה בהם שמורה לאסיפה הכללית? אם כן, פרטו. השאירו ריק אם אין."
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  required: false
+  depends_on: []
+  affects: ["additional_general_meeting_topics"]

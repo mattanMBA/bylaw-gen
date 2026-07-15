@@ -1,0 +1,47 @@
+# Chapter 28 — Board chairperson (entire role optional). See docs/recon_report.md items 82-83.
+
+- id: board_chair_included
+  category: c
+  chapter: "28"
+  order: 2800
+  global: true
+  type: boolean
+  label_he: "האם לחברה יהיה יושב-ראש דירקטוריון?"
+  help_he: "בחברה פרטית אין חובה למנות יו\"ר דירקטוריון. בחירה זו משפיעה גם על ניסוח פרק 20 (יושב-ראש האסיפה הכללית)."
+  legal_ref: null
+  default: true
+  required: true
+  depends_on: []
+  affects: ["board_chair_included"]
+
+- id: board_chair_selector
+  category: a
+  chapter: "28"
+  order: 2810
+  global: false
+  type: select
+  label_he: "מי יבחר את יושב-ראש הדירקטוריון?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "board", label_he: "הדירקטוריון עצמו, מבין חבריו (ברירת המחדל)" }
+    - { value: "general_meeting", label_he: "האסיפה הכללית" }
+  default: "board"
+  required: true
+  depends_on:
+    - { field: "board_chair_included", op: "eq", value: true }
+  affects: ["board_chair_selector"]
+
+- id: board_chair_term_limit_years
+  category: b
+  chapter: "28"
+  order: 2811
+  global: false
+  type: number
+  label_he: "האם לקבוע תקופת כהונה מרבית ליו\"ר הדירקטוריון (בשנים)? השאירו ריק אם אין הגבלה."
+  help_he: ""
+  legal_ref: null
+  required: false
+  depends_on:
+    - { field: "board_chair_included", op: "eq", value: true }
+  affects: ["board_chair_term_limit_years"]

@@ -1,0 +1,33 @@
+# Chapter 44 — Founding shareholders' signatures. See docs/recon_report.md items 119-120.
+#
+# Unlike the ch.11 transfer-deed and ch.21 proxy forms, the founders ARE
+# known at drafting time (this document is being created to found the
+# company), so their details are collected through the questionnaire rather
+# than left blank. This introduces a new schema `type: repeater` -- a
+# dynamic list of rows, each with its own sub-fields -- consumed by docxtpl's
+# row-cloning tag for the signature table.
+#
+# Item 120 (date/place/witness on the closing signature block) stays as
+# literal blank lines in the output, same reasoning as the ch.11/ch.21 forms:
+# actual signing happens after the document is generated, at an unknown
+# future date/place, by a witness not yet identified.
+
+- id: founders
+  category: b
+  chapter: "44"
+  order: 4400
+  global: false
+  type: repeater
+  label_he: "פרטי בעלי המניות המייסדים"
+  help_he: "הוסיפו שורה עבור כל בעל מניות מייסד."
+  legal_ref: null
+  required: true
+  min_items: 1
+  fields:
+    - { id: "name", type: "text", label_he: "שם מלא" }
+    - { id: "address", type: "text", label_he: "מען" }
+    - { id: "id_number", type: "text", label_he: "מספר זהות/תאגיד" }
+    - { id: "share_class", type: "text", label_he: "סוג המניות" }
+    - { id: "share_count", type: "number", label_he: "כמות מניות" }
+  depends_on: []
+  affects: ["founders"]

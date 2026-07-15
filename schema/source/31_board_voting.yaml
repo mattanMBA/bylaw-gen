@@ -1,0 +1,35 @@
+# Chapter 31 — Board voting & minutes. See docs/recon_report.md items 93-95.
+# Item 95 (minutes-wording rules) reuses board_minutes_custom_rules from
+# 30_board_meetings.yaml -- not asked twice.
+
+- id: board_voting_method
+  category: a
+  chapter: "31"
+  order: 3100
+  global: false
+  type: select
+  label_he: "כיצד יצביעו הדירקטורים בישיבות הדירקטוריון?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "one_per_director", label_he: "קול אחד לכל דירקטור (ברירת המחדל)" }
+    - { value: "weighted_by_appointer", label_he: "משקל קולו של דירקטור יהיה כשיעור החזקות בעל המניות שמינה אותו" }
+  default: "one_per_director"
+  required: true
+  depends_on: []
+  affects: ["board_voting_method"]
+
+- id: board_chair_casting_vote_excluded
+  category: c
+  chapter: "31"
+  order: 3110
+  global: false
+  type: boolean
+  label_he: "כברירת מחדל על-פי חוק, ליו\"ר הדירקטוריון יש קול נוסף (מכריע) במקרה של שוויון קולות. האם לשלול זאת?"
+  help_he: ""
+  legal_ref: null
+  default: false
+  required: true
+  depends_on:
+    - { field: "board_chair_included", op: "eq", value: true }
+  affects: ["board_chair_casting_vote_excluded"]

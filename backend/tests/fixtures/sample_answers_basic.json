@@ -1,0 +1,15 @@
+{
+  "company_name": "דוגמה טכנולוגיות",
+  "share_capital_amount": 100000,
+  "share_count": 100000,
+  "share_par_value_amount": 1,
+  "max_director_count": 7,
+  "absence_consecutive_meetings": 3,
+  "absence_meetings_per_year": 4,
+  "dividend_forfeiture_years": 7,
+  "donation_cap_amount": 50000,
+  "founders": [
+    { "name": "ישראל ישראלי", "address": "רחוב הדוגמה 1, תל אביב", "id_number": "123456789", "share_class": "רגילות", "share_count": 60000 },
+    { "name": "ישראלה כהן", "address": "רחוב הדוגמה 2, תל אביב", "id_number": "987654321", "share_class": "רגילות", "share_count": 40000 }
+  ]
+}

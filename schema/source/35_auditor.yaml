@@ -1,0 +1,20 @@
+# Chapter 35 — Auditor. See docs/recon_report.md items 104-105.
+# Item 104 reuses auditor_multi_year_appointment_allowed from
+# 16_annual_meeting.yaml (global: true) -- not asked twice.
+
+- id: auditor_fee_setter
+  category: a
+  chapter: "35"
+  order: 3500
+  global: true
+  type: select
+  label_he: "מי יקבע את שכרו של רואה-החשבון המבקר?"
+  help_he: "בחירה זו משפיעה גם על ניסוח פרק 15 (סמכויות האסיפה הכללית)."
+  legal_ref: null
+  options:
+    - { value: "board", label_he: "הדירקטוריון (ברירת המחדל)" }
+    - { value: "general_meeting", label_he: "האסיפה הכללית" }
+  default: "board"
+  required: true
+  depends_on: []
+  affects: ["auditor_fee_setter"]

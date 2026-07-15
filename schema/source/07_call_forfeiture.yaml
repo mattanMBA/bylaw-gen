@@ -1,0 +1,46 @@
+# Chapter 7 — Call & forfeiture of shares (entirely optional/permissive mechanism).
+# See docs/recon_report.md items 19-22.
+
+- id: forfeiture_mechanism_included
+  category: c
+  chapter: "7"
+  order: 700
+  global: false
+  type: boolean
+  label_he: "האם לכלול בתקנון מנגנון דרישת תשלום וחילוט מניות (הרשאה לדירקטוריון לדרוש מבעל מניות תשלום עבור מניותיו, ולחלט מניות שלא שולם עבורן)?"
+  help_he: "מניה שחולטה הופכת ל\"מניה רדומה\" (ללא זכויות) עד להעברתה מחדש. מנגנון זה נפוץ כאמצעי הגנה לחברה, אך אינו חובה על-פי חוק."
+  legal_ref: "סעיף 181 לחוק"
+  default: true
+  required: true
+  depends_on: []
+  affects: ["forfeiture_mechanism_included"]
+
+- id: call_notice_days
+  category: b
+  chapter: "7"
+  order: 701
+  global: false
+  type: number
+  label_he: "כמה ימי הודעה מוקדמת יינתנו לבעל המניה לפני דרישת תשלום?"
+  help_he: ""
+  legal_ref: null
+  default: 14
+  required: true
+  depends_on:
+    - { field: "forfeiture_mechanism_included", op: "eq", value: true }
+  affects: ["call_notice_days"]
+
+- id: forfeiture_notice_days
+  category: b
+  chapter: "7"
+  order: 702
+  global: false
+  type: number
+  label_he: "כמה ימים לאחר מועד הדרישה ניתן לחלט את המניה אם לא שולם?"
+  help_he: ""
+  legal_ref: null
+  default: 30
+  required: true
+  depends_on:
+    - { field: "forfeiture_mechanism_included", op: "eq", value: true }
+  affects: ["forfeiture_notice_days"]

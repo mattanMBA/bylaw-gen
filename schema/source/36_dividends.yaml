@@ -1,0 +1,48 @@
+# Chapter 36 — Dividends. See docs/recon_report.md items 106-107.
+# dividend_approval_mechanism also drives the derived wording in ch.26 (item 81).
+
+- id: dividend_approval_mechanism
+  category: a
+  chapter: "36"
+  order: 3600
+  global: true
+  type: select
+  label_he: "כיצד תתקבל החלטת החברה על חלוקת דיבידנד?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "board", label_he: "בידי הדירקטוריון (ברירת המחדל)" }
+    - { value: "general_meeting_bound_by_board", label_he: "בידי האסיפה הכללית, בכפוף להמלצת הדירקטוריון (רשאית רק להקטין את הסכום המומלץ)" }
+    - { value: "board_after_meeting_sets_cap", label_he: "בידי הדירקטוריון, לאחר שהאסיפה הכללית קבעה תקרה לחלוקה" }
+    - { value: "other", label_he: "בכל דרך אחרת שהדירקטוריון יאשר כמותרת" }
+  default: "board"
+  required: true
+  depends_on: []
+  affects: ["dividend_approval_mechanism"]
+
+- id: dividend_forfeiture_years
+  category: b
+  chapter: "36"
+  order: 3610
+  global: false
+  type: number
+  label_he: "לאחר כמה שנים ייחשב בעל מניות שלא דרש דיבידנד המגיע לו כמי שוויתר עליו?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on: []
+  affects: ["dividend_forfeiture_years"]
+
+- id: dividend_further_restrictions
+  category: c
+  chapter: "36"
+  order: 3620
+  global: false
+  type: text
+  label_he: "האם להוסיף הגבלות נוספות על חלוקת דיבידנד (למשל, התחייבות שלא לחלק דיבידנד כלל)? אם כן, פרטו. השאירו ריק אם אין."
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  required: false
+  depends_on: []
+  affects: ["dividend_further_restrictions"]

@@ -1,0 +1,78 @@
+# Chapter 19 — Quorum. See docs/recon_report.md items 56-59.
+# single_shareholder_company gates the quorum questions here (item 59: these
+# rules don't apply to a single-shareholder company) and is also referenced
+# by 20_chairperson.yaml.
+
+- id: single_shareholder_company
+  category: e
+  chapter: "19"
+  order: 1900
+  global: true
+  type: boolean
+  label_he: "האם לחברה בעל מניות יחיד (חברה בבעלות מלאה של אדם/גוף אחד)?"
+  help_he: "אם כן, כללי המניין החוקי ויושב-ראש האסיפה (פרקים 19-20) אינם חלים."
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["single_shareholder_company"]
+
+- id: quorum_shareholder_count
+  category: e
+  chapter: "19"
+  order: 1901
+  global: false
+  type: number
+  label_he: "כמה בעלי מניות נוכחים נדרשים לפחות לצורך מניין חוקי באסיפה כללית?"
+  help_he: ""
+  legal_ref: "סעיף 81 לחוק"
+  default: 2
+  required: true
+  depends_on:
+    - { field: "single_shareholder_company", op: "eq", value: false }
+  affects: ["quorum_shareholder_count"]
+
+- id: quorum_voting_pct
+  category: e
+  chapter: "19"
+  order: 1902
+  global: false
+  type: number
+  label_he: "איזה אחוז מזכויות ההצבעה בחברה נדרש שיהיה נוכח לצורך מניין חוקי?"
+  help_he: ""
+  legal_ref: null
+  default: 25
+  required: true
+  depends_on:
+    - { field: "single_shareholder_company", op: "eq", value: false }
+  affects: ["quorum_voting_pct"]
+
+- id: quorum_grace_minutes
+  category: e
+  chapter: "19"
+  order: 1903
+  global: false
+  type: number
+  label_he: "כמה דקות המתנה תינתנה אם לא נכח מניין חוקי במועד שנקבע לאסיפה?"
+  help_he: ""
+  legal_ref: null
+  default: 30
+  required: true
+  depends_on:
+    - { field: "single_shareholder_company", op: "eq", value: false }
+  affects: ["quorum_grace_minutes"]
+
+- id: adjourned_meeting_notice_days
+  category: b
+  chapter: "19"
+  order: 1904
+  global: false
+  type: number
+  label_he: "עד כמה ימים לפני האסיפה הנדחית יש לתת הודעה עליה?"
+  help_he: ""
+  legal_ref: null
+  default: 21
+  required: true
+  depends_on:
+    - { field: "single_shareholder_company", op: "eq", value: false }
+  affects: ["adjourned_meeting_notice_days"]

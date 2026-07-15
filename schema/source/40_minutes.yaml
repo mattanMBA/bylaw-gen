@@ -1,0 +1,47 @@
+# Chapter 40 — Minutes. See docs/recon_report.md items 112-113.
+# Item 113 is a pure applicability note (special companies -- banks,
+# government companies, insurers -- have extra rules) shown to the user as
+# an informational notice, never a question and never sent to the generator.
+
+- id: minutes_mechanism_custom
+  category: c
+  chapter: "40"
+  order: 4000
+  global: false
+  type: boolean
+  label_he: "האם לקבוע מנגנון מפורט יותר לניהול פרוטוקולים (למשל: הקלטת ישיבות, סטנוגרמה, הקלטת וידאו)?"
+  help_he: ""
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["minutes_mechanism_custom"]
+
+- id: minutes_mechanism_custom_text
+  category: b
+  chapter: "40"
+  order: 4001
+  global: false
+  type: text
+  label_he: "פרטו את המנגנון הרצוי."
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "minutes_mechanism_custom", op: "eq", value: true }
+  affects: ["minutes_mechanism_custom_text"]
+
+- id: special_company_notice
+  category: d
+  chapter: "40"
+  order: 4010
+  global: false
+  type: note
+  label_he: ""
+  help_he: "אם החברה היא בנק, חברה ממשלתית, או חברת ביטוח - חלים עליה כללים נוספים מעבר לתקנון זה."
+  warning_only: true
+  legal_ref: null
+  required: false
+  depends_on: []
+  affects: []

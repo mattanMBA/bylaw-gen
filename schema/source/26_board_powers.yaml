@@ -1,0 +1,50 @@
+# Chapter 26 — Board powers & duties. See docs/recon_report.md items 78-81.
+# Item 80 (CEO appointment/dismissal by board) and item 81 (distribution
+# approval, cross-referencing ch.36) are derived wording, not separate
+# questions -- driven by ceo_appointed and the ch.36 dividend mechanism.
+
+- id: board_powers_clause_style
+  category: a
+  chapter: "26"
+  order: 2600
+  global: false
+  type: select
+  label_he: "כיצד לנסח את סעיף סמכויות הדירקטוריון?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "detailed", label_he: "פירוט מלא של סמכויות הדירקטוריון (ברירת המחדל)" }
+    - { value: "generic", label_he: "ניסוח מקוצר: \"לדירקטוריון יש את הסמכויות והתפקידים על-פי חוק החברות\"" }
+  default: "detailed"
+  required: true
+  depends_on: []
+  affects: ["board_powers_clause_style"]
+
+- id: additional_board_topics
+  category: c
+  chapter: "26"
+  order: 2610
+  global: false
+  type: text
+  label_he: "האם להוסיף נושאים/סמכויות נוספים לדירקטוריון? אם כן, פרטו. השאירו ריק אם אין."
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  required: false
+  depends_on: []
+  affects: ["additional_board_topics"]
+
+- id: board_granted_ceo_powers
+  category: c
+  chapter: "26"
+  order: 2620
+  global: false
+  type: boolean
+  label_he: "מאחר שהחברה לא תמנה מנכ\"ל, האם להעניק לדירקטוריון את סמכויות המנכ\"ל?"
+  help_he: ""
+  legal_ref: null
+  default: true
+  required: true
+  depends_on:
+    - { field: "ceo_appointed", op: "eq", value: false }
+  affects: ["board_granted_ceo_powers"]

@@ -1,0 +1,24 @@
+# Chapter 20 — General meeting chairperson. See docs/recon_report.md items 60-61.
+# Gated by single_shareholder_company (ch.19) per item 59.
+# "board_chair_doubles" option only makes sense if board_chairperson_included
+# (ch.28) is true -- enforced by the validator at generation time, not by
+# the schema's static option list.
+
+- id: general_meeting_chairperson_mode
+  category: a
+  chapter: "20"
+  order: 2000
+  global: false
+  type: select
+  label_he: "מי ישמש כיושב-ראש האסיפה הכללית?"
+  help_he: "אפשרות \"יו\"ר הדירקטוריון\" רלוונטית רק אם לחברה יו\"ר דירקטוריון."
+  legal_ref: "סעיף 81 לחוק"
+  options:
+    - { value: "elected_each_time", label_he: "ייבחר בכל אסיפה מחדש (ברירת המחדל)" }
+    - { value: "board_chair_doubles", label_he: "יו\"ר הדירקטוריון ישמש גם כיושב-ראש האסיפה הכללית" }
+    - { value: "none_required", label_he: "אין צורך במינוי יושב-ראש לאסיפה הכללית" }
+  default: "elected_each_time"
+  required: true
+  depends_on:
+    - { field: "single_shareholder_company", op: "eq", value: false }
+  affects: ["general_meeting_chairperson_mode"]

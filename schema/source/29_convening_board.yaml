@@ -1,0 +1,86 @@
+# Chapter 29 — Convening board meetings. See docs/recon_report.md items 84-88.
+
+- id: convene_meeting_min_directors
+  category: e
+  chapter: "29"
+  order: 2900
+  global: false
+  type: number
+  label_he: "כמה דירקטורים נדרשים כדי לדרוש כינוס ישיבת דירקטוריון?"
+  help_he: "בתקנון המקורי: דירקטור אחד אם הדירקטוריון מונה עד 5 חברים, אחרת שני דירקטורים."
+  legal_ref: null
+  default: 2
+  required: true
+  depends_on: []
+  affects: ["convene_meeting_min_directors"]
+
+- id: no_meeting_convened_deadline_days
+  category: b
+  chapter: "29"
+  order: 2901
+  global: false
+  type: number
+  label_he: "אם לא כונסה ישיבת דירקטוריון תוך כמה ימים מהדרישה, מה המועד לכינוס בפועל?"
+  help_he: ""
+  legal_ref: null
+  default: 14
+  required: true
+  depends_on: []
+  affects: ["no_meeting_convened_deadline_days"]
+
+- id: board_meeting_advance_notice_hours
+  category: b
+  chapter: "29"
+  order: 2902
+  global: false
+  type: number
+  label_he: "כמה שעות מראש יש לתת הודעה על ישיבת דירקטוריון?"
+  help_he: ""
+  legal_ref: null
+  default: 48
+  required: true
+  depends_on: []
+  affects: ["board_meeting_advance_notice_hours"]
+
+- id: custom_board_notice_detail_rules
+  category: c
+  chapter: "29"
+  order: 2903
+  global: false
+  type: boolean
+  label_he: "האם לקבוע כללים מיוחדים לגבי רמת הפירוט הנדרשת בהודעה על ישיבת דירקטוריון?"
+  help_he: ""
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["custom_board_notice_detail_rules"]
+
+- id: custom_board_notice_detail_rules_text
+  category: b
+  chapter: "29"
+  order: 2904
+  global: false
+  type: text
+  label_he: "מהם הכללים הרצויים?"
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "custom_board_notice_detail_rules", op: "eq", value: true }
+  affects: ["custom_board_notice_detail_rules_text"]
+
+- id: board_meeting_no_notice_if_unanimous_consent_allowed
+  category: c
+  chapter: "29"
+  order: 2905
+  global: false
+  type: boolean
+  label_he: "האם לאפשר כינוס ישיבת דירקטוריון ללא הודעה מוקדמת, אם כל הדירקטורים הסכימו לכך?"
+  help_he: "ברירת המחדל על-פי חוק היא שמותר, אלא אם נשלל הדבר במפורש בתקנון."
+  legal_ref: null
+  default: true
+  required: true
+  depends_on: []
+  affects: ["board_meeting_no_notice_if_unanimous_consent_allowed"]

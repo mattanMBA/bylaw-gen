@@ -1,0 +1,45 @@
+# Chapter 38 — Merger; buy-out of dissenters. See docs/recon_report.md items 108-109.
+# merger_restriction_included is also referenced by ch.15 (item 47, derived wording).
+
+- id: merger_restriction_included
+  category: c
+  chapter: "38"
+  order: 3800
+  global: true
+  type: boolean
+  label_he: "האם להתחייב בתקנון להימנע מביצוע מיזוג, או להתנות מיזוג בתנאים מסוימים?"
+  help_he: ""
+  legal_ref: "סעיף 324 לחוק"
+  default: false
+  required: true
+  depends_on: []
+  affects: ["merger_restriction_included"]
+
+- id: merger_restriction_text
+  category: b
+  chapter: "38"
+  order: 3801
+  global: false
+  type: text
+  label_he: "מהם תנאי ההגבלה על מיזוג?"
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "merger_restriction_included", op: "eq", value: true }
+  affects: ["merger_restriction_text"]
+
+- id: squeeze_out_threshold_pct
+  category: e
+  chapter: "38"
+  order: 3810
+  global: false
+  type: number
+  label_he: "איזה אחוז מהמניות המוצעות להעברה נדרש שיסכימו לרכישת מניות המתנגדים (Squeeze-out)?"
+  help_he: ""
+  legal_ref: null
+  default: 80
+  required: true
+  depends_on: []
+  affects: ["squeeze_out_threshold_pct"]

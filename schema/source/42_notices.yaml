@@ -1,0 +1,64 @@
+# Chapter 42 — Notices. See docs/recon_report.md items 115-116.
+
+- id: notice_channels
+  category: a
+  chapter: "42"
+  order: 4200
+  global: false
+  type: multiselect
+  label_he: "באילו אמצעים ניתן יהיה למסור הודעות לבעלי מניות? ניתן לבחור יותר מאמצעי אחד."
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "mail", label_he: "דואר או מסירה אישית" }
+    - { value: "newspaper", label_he: "פרסום בשני עיתונים יומיים" }
+    - { value: "fax", label_he: "פקסימיליה" }
+    - { value: "email", label_he: "דוא\"ל (בכפוף להסכמת בעל המניה מראש ובכתב)" }
+  default: ["mail"]
+  required: true
+  depends_on: []
+  affects: ["notice_channels"]
+
+- id: notice_domestic_hours
+  category: b
+  chapter: "42"
+  order: 4201
+  global: false
+  type: number
+  label_he: "כמה שעות לפני המועד הרלוונטי יש למסור הודעה בדואר/מסירה אישית לבעל מניות בישראל?"
+  help_he: ""
+  legal_ref: null
+  default: 72
+  required: true
+  depends_on:
+    - { field: "notice_channels", op: "contains", value: "mail" }
+  affects: ["notice_domestic_hours"]
+
+- id: notice_foreign_days
+  category: b
+  chapter: "42"
+  order: 4202
+  global: false
+  type: number
+  label_he: "כמה ימים לפני המועד הרלוונטי יש למסור הודעה בדואר לבעל מניות בחו\"ל?"
+  help_he: ""
+  legal_ref: null
+  default: 10
+  required: true
+  depends_on:
+    - { field: "notice_channels", op: "contains", value: "mail" }
+  affects: ["notice_foreign_days"]
+
+- id: notice_no_response_deadline_days
+  category: e
+  chapter: "42"
+  order: 4210
+  global: false
+  type: number
+  label_he: "אם החברה לא קיבלה תשובה מבעל המניות תוך כמה ימים, מה המועד הקובע?"
+  help_he: ""
+  legal_ref: null
+  default: 60
+  required: true
+  depends_on: []
+  affects: ["notice_no_response_deadline_days"]

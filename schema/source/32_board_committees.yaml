@@ -1,0 +1,46 @@
+# Chapter 32 — Board committees. See docs/recon_report.md items 96-99.
+# Item 98 is derived from director_appointment_mechanism (ch.24) -- the
+# "committee empowered to appoint directors" topic only appears if that
+# mechanism grants such power; not a separate question.
+
+- id: non_board_committee_members_prohibited
+  category: c
+  chapter: "32"
+  order: 3200
+  global: false
+  type: boolean
+  label_he: "האם לאסור על מינוי מי שאינם חברי דירקטוריון לוועדות הדירקטוריון (כגון ועדת ביקורת)?"
+  help_he: "ברירת המחדל על-פי חוק היא שמותר לצרף מי שאינם חברי דירקטוריון, אלא אם נאסר הדבר בתקנון."
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["non_board_committee_members_prohibited"]
+
+- id: committee_decisions_advisory_only
+  category: c
+  chapter: "32"
+  order: 3210
+  global: false
+  type: boolean
+  label_he: "האם להגביל את ועדות הדירקטוריון כך שיוכלו רק להמליץ, ולא לקבל החלטות מחייבות?"
+  help_he: ""
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["committee_decisions_advisory_only"]
+
+- id: additional_non_delegable_topics
+  category: c
+  chapter: "32"
+  order: 3220
+  global: false
+  type: text
+  label_he: "האם להוסיף נושאים נוספים שלא ניתן להאציל לוועדות (מעבר לרשימה הקבועה בחוק)? אם כן, פרטו. השאירו ריק אם אין."
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  required: false
+  depends_on: []
+  affects: ["additional_non_delegable_topics"]

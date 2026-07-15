@@ -1,0 +1,14 @@
+# Chapter 41 — Shareholder register. See docs/recon_report.md item 114.
+
+- id: additional_registry_fields
+  category: c
+  chapter: "41"
+  order: 4100
+  global: false
+  type: text
+  label_he: "האם להוסיף פרטים נוספים שיירשמו במרשם בעלי המניות, מעבר לנדרש בחוק? אם כן, פרטו. השאירו ריק אם אין."
+  help_he: ""
+  legal_ref: null
+  required: false
+  depends_on: []
+  affects: ["additional_registry_fields"]

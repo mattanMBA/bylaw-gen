@@ -1,0 +1,47 @@
+# Chapter 3 — Company purposes. See docs/recon_report.md item 5.
+
+- id: company_purpose_type
+  category: a
+  chapter: "3"
+  order: 300
+  global: false
+  type: select
+  label_he: "מהי מטרת/עיסוק החברה?"
+  help_he: ""
+  legal_ref: "סעיפים 7, 32 לחוק"
+  options:
+    - { value: "unrestricted", label_he: "עיסוק בכל עיסוק חוקי, ללא הגבלה" }
+    - { value: "excluding", label_he: "עיסוק בכל עיסוק חוקי, למעט סוגי עיסוקים מסוימים שיוחרגו" }
+    - { value: "specific", label_he: "עיסוק בסוג עיסוק ספציפי בלבד" }
+  default: "unrestricted"
+  required: true
+  depends_on: []
+  affects: ["company_purpose_type"]
+
+- id: company_purpose_excluded
+  category: b
+  chapter: "3"
+  order: 301
+  global: false
+  type: text
+  label_he: "אילו סוגי עיסוקים יוחרגו?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "company_purpose_type", op: "eq", value: "excluding" }
+  affects: ["company_purpose_excluded"]
+
+- id: company_purpose_specific
+  category: b
+  chapter: "3"
+  order: 302
+  global: false
+  type: text
+  label_he: "מהו סוג העיסוק הספציפי שבו תעסוק החברה?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "company_purpose_type", op: "eq", value: "specific" }
+  affects: ["company_purpose_specific"]

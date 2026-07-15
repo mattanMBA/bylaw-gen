@@ -1,0 +1,46 @@
+# Chapter 16 — Annual meeting. See docs/recon_report.md items 50-53.
+# Item 51 is derived wording (from §15.7 note), not a separate question.
+# auditor_multi_year_appointment_allowed is defined here (global: true)
+# because ch.35 (item 104) reuses the exact same decision.
+
+- id: annual_meeting_waived
+  category: c
+  chapter: "16"
+  order: 1600
+  global: false
+  type: boolean
+  label_he: "האם לוותר על חובת כינוס אסיפה שנתית (במקום זאת, הדוחות הכספיים יישלחו לבעלי המניות)?"
+  help_he: ""
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["annual_meeting_waived"]
+
+- id: auditor_multi_year_appointment_allowed
+  category: c
+  chapter: "16"
+  order: 1610
+  global: true
+  type: boolean
+  label_he: "האם לאפשר מינוי רואה-חשבון מבקר לתקופה של עד שלוש שנים רצופות (במקום אישור מדי שנה)?"
+  help_he: ""
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["auditor_multi_year_appointment_allowed"]
+
+- id: additional_annual_meeting_topics
+  category: c
+  chapter: "16"
+  order: 1620
+  global: false
+  type: text
+  label_he: "האם להוסיף נושאים נוספים לדיון באסיפה השנתית? אם כן, פרטו. השאירו ריק אם אין."
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  required: false
+  depends_on: []
+  affects: ["additional_annual_meeting_topics"]

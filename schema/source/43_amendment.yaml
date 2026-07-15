@@ -1,0 +1,65 @@
+# Chapter 43 — Amending the articles. See docs/recon_report.md items 117-118.
+# The class-approval-required-if-harmed rule (item 117's second half) is not
+# a question -- it's a fixed statutory rule always included verbatim if
+# additional_share_class (ch.4) is true, using class_meeting_majority_pct
+# (ch.6) as its threshold.
+
+- id: amendment_majority_type
+  category: a
+  chapter: "43"
+  order: 4300
+  global: false
+  type: select
+  label_he: "האם לקבוע רוב מיוחד (גבוה מרוב רגיל) הנדרש לשינוי התקנון?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "ordinary", label_he: "רוב רגיל, כברירת המחדל הכללית (ברירת המחדל)" }
+    - { value: "custom", label_he: "רוב אחר (גבוה יותר)" }
+  default: "ordinary"
+  required: true
+  depends_on: []
+  affects: ["amendment_majority_pct"]
+
+- id: amendment_majority_custom_pct
+  category: b
+  chapter: "43"
+  order: 4301
+  global: false
+  type: number
+  label_he: "מהו אחוז הרוב הנדרש לשינוי התקנון?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "amendment_majority_type", op: "eq", value: "custom" }
+  affects: ["amendment_majority_pct"]
+
+- id: amendment_subject_to_external_agreement
+  category: c
+  chapter: "43"
+  order: 4310
+  global: false
+  type: boolean
+  label_he: "האם להכפיף שינוי תקנון להסכם חיצוני (למשל הסכם בעלי מניות)?"
+  help_he: ""
+  legal_ref: "סעיף 22 לחוק"
+  default: false
+  required: true
+  depends_on: []
+  affects: ["amendment_subject_to_external_agreement"]
+
+- id: amendment_external_agreement_reference
+  category: b
+  chapter: "43"
+  order: 4311
+  global: false
+  type: text
+  label_he: "היכן מוגדר ההסכם החיצוני?"
+  help_he: ""
+  warning_he: "יש לוודא התאמה בין התקנון לבין ההסכם החיצוני — בתקנון הסופי יתווסף כאן סימון (הערה), ומומלץ לפנות לעורך דין לבדיקת ההתאמה בהמשך."
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "amendment_subject_to_external_agreement", op: "eq", value: true }
+  affects: ["amendment_external_agreement_reference"]

@@ -1,0 +1,11 @@
+# Chapter 5 — Shareholder liability. No questions here.
+# Wording is entirely derived from the share_capital_par_value global setting
+# (00_global.yaml): the par-value wording or the no-par-value wording is
+# selected automatically by the docxtpl template based on that one answer.
+# See docs/recon_report.md items 12-14.
+#
+# Item 14 is a drafting warning for whoever authors/maintains the template
+# text itself ("must not state 'the company's liability is limited'") — it is
+# not a user-facing question and is not represented in the schema at all.
+
+[]

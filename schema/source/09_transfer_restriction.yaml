@@ -1,0 +1,112 @@
+# Chapter 9 — Transfer restriction / right of first refusal (ROFR) to third
+# parties. Entirely optional, but omitting it has a real legal consequence.
+# See docs/recon_report.md items 24-30.
+
+- id: transfer_restriction_included
+  category: c
+  chapter: "9"
+  order: 900
+  global: false
+  type: boolean
+  label_he: "האם לכלול בתקנון הגבלה על העברת מניות לצד שלישי (זכות סירוב ראשונה - ROFR)?"
+  help_he: "החוק אינו מחייב חברה פרטית להגביל את עבירות מניותיה. עם זאת, אם לא תיכלל הגבלה כלשהי בתקנון, החברה מחויבת לצרף את המאזן שלה לדוח השנתי המוגש לרשם החברות."
+  warning_he: "בחרתם שלא לכלול הגבלה על העברת מניות. משמעות הדבר: החברה תהיה מחויבת לצרף את מאזנה לדוח השנתי לרשם החברות. מומלץ לשקול זאת בכובד ראש; בתקנון הסופי יתווסף כאן סימון (הערה), ובמידת הצורך יש לפנות לעורך דין בהמשך."
+  legal_ref: null
+  default: true
+  required: true
+  depends_on: []
+  affects: ["transfer_restriction_included"]
+
+- id: rofr_offer_response_days
+  category: b
+  chapter: "9"
+  order: 901
+  global: false
+  type: number
+  label_he: "תוך כמה ימים ממועד קבלת הודעת ההצעה על בעלי המניות האחרים להשיב אם ברצונם לממש את זכות הסירוב הראשונה?"
+  help_he: ""
+  legal_ref: null
+  default: 7
+  required: true
+  depends_on:
+    - { field: "transfer_restriction_included", op: "eq", value: true }
+  affects: ["rofr_offer_response_days"]
+
+- id: rofr_exercise_days
+  category: b
+  chapter: "9"
+  order: 902
+  global: false
+  type: number
+  label_he: "תוך כמה ימי עסקים ממתן ההודעה על מימוש הזכות יש להשלים את מימושה בפועל?"
+  help_he: ""
+  legal_ref: null
+  default: 7
+  required: true
+  depends_on:
+    - { field: "transfer_restriction_included", op: "eq", value: true }
+  affects: ["rofr_exercise_days"]
+
+- id: rofr_closing_days
+  category: b
+  chapter: "9"
+  order: 903
+  global: false
+  type: number
+  label_he: "תוך כמה ימים מתום תקופת המימוש יש להשלים את סגירת העסקה (מכירה לצד השלישי, אם לא מומשה הזכות)?"
+  help_he: ""
+  legal_ref: null
+  default: 7
+  required: true
+  depends_on:
+    - { field: "transfer_restriction_included", op: "eq", value: true }
+  affects: ["rofr_closing_days"]
+
+- id: transfer_extra_mechanisms
+  category: c
+  chapter: "9"
+  order: 910
+  global: false
+  type: multiselect
+  label_he: "האם תרצו לבחון הוספת מנגנוני העברה נוספים מעבר לזכות הסירוב הראשונה הבסיסית?"
+  help_he: ""
+  warning_he: "מנגנונים אלה (הצעה ראשונה, הצטרפות לעסקה, גרירה לעסקה) דורשים ניסוח משפטי ייעודי שאינו כלול בתבנית הבסיסית — בחירה באפשרות כאן תוסיף סימון (הערה) בתקנון הסופי במקום הרלוונטי, ואינה מפיקה ניסוח סופי. מומלץ לפנות לעורך דין להשלמת הסעיף בפועל בהמשך."
+  legal_ref: null
+  options:
+    - { value: "rofo", label_he: "זכות הצעה ראשונה (Right of First Offer)" }
+    - { value: "bring_along", label_he: "זכות גרירה (Bring-Along)" }
+    - { value: "tag_along", label_he: "זכות הצטרפות (Tag-Along)" }
+  default: []
+  required: false
+  depends_on:
+    - { field: "transfer_restriction_included", op: "eq", value: true }
+  affects: ["transfer_extra_mechanisms"]
+
+- id: lock_up_period_included
+  category: c
+  chapter: "9"
+  order: 920
+  global: false
+  type: boolean
+  label_he: "האם לכלול \"תקופת חסימה\" שבמהלכה לא ניתן למכור מניות כלל?"
+  help_he: ""
+  legal_ref: null
+  default: false
+  required: true
+  depends_on:
+    - { field: "transfer_restriction_included", op: "eq", value: true }
+  affects: ["lock_up_period_included"]
+
+- id: lock_up_period_months
+  category: b
+  chapter: "9"
+  order: 921
+  global: false
+  type: number
+  label_he: "מהו אורך תקופת החסימה (בחודשים)?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "lock_up_period_included", op: "eq", value: true }
+  affects: ["lock_up_period_months"]

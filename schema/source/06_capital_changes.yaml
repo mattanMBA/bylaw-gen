@@ -1,0 +1,114 @@
+# Chapter 6 — Capital changes and changes to share rights.
+# Majority for capital changes (item 15) lives in 00_global.yaml as
+# capital_change_majority_type/_custom_pct. This file covers items 16-18.
+# See docs/recon_report.md items 16, 17, 18.
+
+- id: veto_rights_exist
+  category: c
+  chapter: "6"
+  order: 620
+  global: false
+  type: boolean
+  label_he: "האם קיימות לבעלי מניות מסוימים זכויות וטו על החלטות מסוימות (למשל מכוח הסכם בעלי מניות)?"
+  help_he: ""
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["veto_rights_exist"]
+
+- id: veto_rights_reference
+  category: b
+  chapter: "6"
+  order: 621
+  global: false
+  type: text
+  label_he: "היכן מוגדרות זכויות הווטו? (למשל: \"הסכם בעלי המניות מיום ...\")"
+  help_he: ""
+  warning_he: "יש לוודא התאמה בין התקנון לבין המסמך החיצוני שבו מוגדרות זכויות הווטו (למשל הסכם בעלי מניות) — בתקנון הסופי יתווסף כאן סימון (הערה), ומומלץ לפנות לעורך דין לבדיקת ההתאמה בהמשך."
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "veto_rights_exist", op: "eq", value: true }
+  affects: ["veto_rights_reference"]
+
+- id: class_meeting_majority_type
+  category: e
+  chapter: "6"
+  order: 630
+  global: true
+  type: select
+  label_he: "מהו הרוב הנדרש להחלטה באסיפת סוג (של בעלי מניות מסוג מסוים)?"
+  help_he: "רוב זה חל גם על אישור שינויים בתקנון הפוגעים בזכויות סוג מניות (פרק 43)."
+  legal_ref: null
+  options:
+    - { value: "ordinary", label_he: "רוב רגיל (מעל 50%)" }
+    - { value: "custom", label_he: "אחוז אחר" }
+  default: "ordinary"
+  required: true
+  depends_on: []
+  affects: ["class_meeting_majority_pct"]
+
+- id: class_meeting_majority_custom_pct
+  category: e
+  chapter: "6"
+  order: 631
+  global: true
+  type: number
+  label_he: "מהו אחוז הרוב הנדרש להחלטה באסיפת סוג?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "class_meeting_majority_type", op: "eq", value: "custom" }
+  affects: ["class_meeting_majority_pct"]
+
+- id: preemption_right_on_issuance
+  category: a
+  chapter: "6"
+  order: 640
+  global: false
+  type: select
+  label_he: "האם לבעלי המניות הקיימים תהיה זכות סירוב ראשונה (זכות קדימה) בהקצאת מניות חדשות?"
+  help_he: "קיימת גם אפשרות לנסח מנגנון זכות קדימה מורחב ומפורט יותר מעבר לשלוש החלופות שלהלן — אם מעוניינים בכך, מומלץ להיוועץ בעורך דין."
+  legal_ref: "סעיף 290 לחוק"
+  options:
+    - { value: "granted", label_he: "כן, תהיה זכות סירוב ראשונה לבעלי המניות הקיימים (ברירת המחדל)" }
+    - { value: "waived", label_he: "לא, לא תהיה זכות סירוב ראשונה" }
+    - { value: "waived_unless_majority", label_he: "לא תהיה זכות סירוב ראשונה, אלא אם הוחלט אחרת ברוב שייקבע" }
+  default: "granted"
+  required: true
+  depends_on: []
+  affects: ["preemption_right_on_issuance"]
+
+- id: preemption_override_majority_type
+  category: e
+  chapter: "6"
+  order: 641
+  global: false
+  type: select
+  label_he: "מהו הרוב הנדרש כדי להחליט אחרת (ולהעניק זכות סירוב ראשונה) במקרה זה?"
+  help_he: ""
+  legal_ref: null
+  options:
+    - { value: "ordinary", label_he: "רוב רגיל (מעל 50%)" }
+    - { value: "custom", label_he: "אחוז אחר" }
+  default: "ordinary"
+  required: true
+  depends_on:
+    - { field: "preemption_right_on_issuance", op: "eq", value: "waived_unless_majority" }
+  affects: ["preemption_override_majority_pct"]
+
+- id: preemption_override_majority_custom_pct
+  category: e
+  chapter: "6"
+  order: 642
+  global: false
+  type: number
+  label_he: "מהו אחוז הרוב הנדרש?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "preemption_override_majority_type", op: "eq", value: "custom" }
+  affects: ["preemption_override_majority_pct"]

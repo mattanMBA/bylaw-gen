@@ -1,0 +1,87 @@
+# Chapter 4 — Registered share capital.
+# The main global setting (par-value vs. no-par-value) lives in 00_global.yaml
+# (id: share_capital_par_value). This file covers the remaining ch.4 items.
+# See docs/recon_report.md items 6, 7, 11.
+
+- id: share_capital_amount
+  category: b
+  chapter: "4"
+  order: 310
+  global: false
+  type: number
+  label_he: "מהו הון המניות הרשום של החברה (בשקלים)?"
+  help_he: ""
+  legal_ref: "סעיפים 33, 18, 34 לחוק"
+  required: true
+  depends_on: []
+  affects: ["share_capital_amount"]
+
+- id: share_count
+  category: b
+  chapter: "4"
+  order: 311
+  global: false
+  type: number
+  label_he: "לכמה מניות מחולק הון המניות הרשום?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on: []
+  affects: ["share_count"]
+
+- id: share_par_value_amount
+  category: b
+  chapter: "4"
+  order: 312
+  global: false
+  type: number
+  label_he: "מה הערך הנקוב של כל מניה (בשקלים)?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "share_capital_par_value", op: "eq", value: "par" }
+  affects: ["share_par_value_amount"]
+
+- id: additional_share_class
+  category: c
+  chapter: "4"
+  order: 320
+  global: false
+  type: boolean
+  label_he: "האם לחברה יהיה סוג מניות נוסף מעבר למניות הרגילות (למשל מניות בכורה)?"
+  help_he: ""
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["additional_share_class"]
+
+- id: additional_share_class_name
+  category: b
+  chapter: "4"
+  order: 321
+  global: false
+  type: text
+  label_he: "מה השם/סוג של המניות הנוספות?"
+  help_he: ""
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "additional_share_class", op: "eq", value: true }
+  affects: ["additional_share_class_name"]
+
+- id: additional_share_class_rights
+  category: b
+  chapter: "4"
+  order: 322
+  global: false
+  type: text
+  label_he: "מהן הזכויות המיוחדות הצמודות לסוג המניות הנוסף (למשל: עדיפות בדיבידנד, זכות הצבעה מיוחדת, עדיפות בפירוק)? נא לפרט במדויק."
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי. ניסוח זכויות מיוחדות לסוגי מניות הוא עניין משפטי מהותי — בתקנון הסופי יתווסף בנקודה זו סימון (הערה), ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "additional_share_class", op: "eq", value: true }
+  affects: ["additional_share_class_rights"]

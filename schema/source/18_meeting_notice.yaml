@@ -1,0 +1,30 @@
+# Chapter 18 — Meeting notice & content. See docs/recon_report.md item 55.
+
+- id: custom_meeting_notice_rules
+  category: c
+  chapter: "18"
+  order: 1800
+  global: false
+  type: boolean
+  label_he: "האם לקבוע כללי הודעה על אסיפה כללית השונים מברירת המחדל שבתקנון?"
+  help_he: ""
+  legal_ref: "סעיף 68 לחוק"
+  default: false
+  required: true
+  depends_on: []
+  affects: ["custom_meeting_notice_rules"]
+
+- id: custom_meeting_notice_rules_text
+  category: b
+  chapter: "18"
+  order: 1801
+  global: false
+  type: text
+  label_he: "מהם כללי ההודעה הרצויים?"
+  help_he: ""
+  warning_he: "הטקסט שתזינו כאן ישולב כלשונו בתקנון הסופי; בנקודה זו יתווסף גם סימון (הערה) בתקנון הסופי, ומומלץ לפנות לעורך דין לבדיקת הסעיף בהמשך."
+  legal_ref: null
+  required: true
+  depends_on:
+    - { field: "custom_meeting_notice_rules", op: "eq", value: true }
+  affects: ["custom_meeting_notice_rules_text"]

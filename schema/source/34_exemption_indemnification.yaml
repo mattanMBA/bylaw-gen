@@ -1,0 +1,42 @@
+# Chapter 34 — Exemption, insurance & indemnification. See docs/recon_report.md items 102-103.
+#
+# Item 102 (exemption from liability) is handled as "include the optional
+# clause but leave its substantive terms as blank lines for a lawyer to
+# complete" -- NOT a free-text questionnaire field. The source document
+# itself only provides blank paragraphs here (no example wording to adapt),
+# and getting officer-liability exemption wording wrong has real legal
+# consequence, so this is the one clause we do not attempt to auto-populate
+# from user free text at all.
+
+- id: exemption_from_liability_included
+  category: c
+  chapter: "34"
+  order: 3400
+  global: false
+  type: boolean
+  label_he: "האם לכלול בתקנון סעיף המאפשר מתן פטור מאחריות לנושאי משרה?"
+  help_he: "אם תבחרו לכלול סעיף זה, התנאים והמגבלות של הפטור (לאילו נושאי משרה, ובאילו תנאים) יופיעו בתקנון הסופי כשורות ריקות להשלמה, ולא יוזנו דרך השאלון."
+  warning_he: "זהו סעיף מהותי הדורש ניסוח משפטי פרטני על-ידי עורך דין לפני חתימה על התקנון הסופי — השאלון אינו יכול להשלים עבורכם את תנאי הפטור. בתקנון הסופי יתווסף כאן סימון (הערה) לצורך השלמת הסעיף בליווי עורך דין בהמשך."
+  legal_ref: null
+  default: false
+  required: true
+  depends_on: []
+  affects: ["exemption_from_liability_included"]
+
+- id: indemnification_mechanism
+  category: a
+  chapter: "34"
+  order: 3410
+  global: false
+  type: multiselect
+  label_he: "האם לכלול בתקנון סעיף המאפשר שיפוי נושאי משרה? ניתן לבחור באחד או בשני המנגנונים."
+  help_he: ""
+  warning_he: "אם תבחרו לכלול שיפוי, יש להוציא בנוסף כתב שיפוי בפועל לנושא המשרה, בהתאם למנגנון שנבחר — פעולה זו נעשית בנפרד מהתקנון עצמו."
+  legal_ref: null
+  options:
+    - { value: "advance", label_he: "שיפוי מראש" }
+    - { value: "retroactive", label_he: "שיפוי בדיעבד" }
+  default: []
+  required: false
+  depends_on: []
+  affects: ["indemnification_mechanism"]

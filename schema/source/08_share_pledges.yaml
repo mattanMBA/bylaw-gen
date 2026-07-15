@@ -1,0 +1,17 @@
+# Chapter 8 — Share pledges. See docs/recon_report.md item 23.
+# Not gated by a boolean — this chapter's mechanism is always present,
+# only the grace-period length is configurable.
+
+- id: pledge_payment_grace_days
+  category: b
+  chapter: "8"
+  order: 800
+  global: false
+  type: number
+  label_he: "כמה ימים תינתן ארכה לפירעון סכומים שלא שולמו בגין מניה משועבדת, לפני מימוש השעבוד?"
+  help_he: ""
+  legal_ref: null
+  default: 14
+  required: true
+  depends_on: []
+  affects: ["pledge_payment_grace_days"]

@@ -1,0 +1,8 @@
+# Normalise line endings: the repo is worked on from Windows, CI runs on
+# Linux, and schema/schema.json is a committed build artefact that CI
+# regenerates and diffs -- without this, that check fails on line endings
+# alone rather than on a real change.
+* text=auto eol=lf
+
+# Word documents are binary: never line-ending-converted, never diffed as text.
+*.docx binary

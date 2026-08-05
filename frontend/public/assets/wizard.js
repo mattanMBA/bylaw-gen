@@ -4,6 +4,10 @@
 // manages the one repeater field (founders), splits the form into stages
 // with TOC navigation, and submits the collected answers as JSON to
 // submit.php, triggering a file download on success.
+//
+// Also handles being embedded in a host site's <iframe>: reports its content
+// height to the parent page so the frame can grow with the form, and defers
+// scrolling to the parent. See docs/INTEGRATION.md.
 (function () {
   'use strict';
 
@@ -21,9 +25,92 @@
   var progressText = document.getElementById('progress-text');
   var progressFill = document.getElementById('progress-fill');
 
+  var downloadFallback = document.getElementById('download-fallback');
+  var downloadLink = document.getElementById('download-link');
+
   var stages = Array.prototype.slice.call(document.querySelectorAll('.stage'));
   var tocItems = Array.prototype.slice.call(document.querySelectorAll('.toc-item'));
   var currentStage = 0;
+
+  // ---- iframe embedding (see docs/INTEGRATION.md) ----
+  //
+  // When framed, the page can't manage its own viewport: an iframe has a
+  // fixed height set by the host page, and window.scrollTo() only moves the
+  // iframe's internal scrollbar -- which is exactly what we don't want the
+  // user to have. So the wizard tells the host page its content height and
+  // asks it to scroll, and the host snippet acts on both.
+  //
+  // Messages go only to the origins configured in
+  // BYLAWS_ALLOWED_FRAME_ANCESTORS (emitted by index.php). If none are
+  // configured the page isn't meant to be framed at all, so nothing is sent.
+
+  var inFrame = window.parent !== window;
+  var frameTargets = [];
+  try {
+    var targetsEl = document.getElementById('frame-targets');
+    if (targetsEl) frameTargets = JSON.parse(targetsEl.textContent) || [];
+  } catch (e) {
+    frameTargets = [];
+  }
+
+  function postToHost(message) {
+    if (!inFrame) return;
+    frameTargets.forEach(function (origin) {
+      try {
+        window.parent.postMessage(message, origin);
+      } catch (err) {
+        /* origin mismatch -- the host simply isn't this one */
+      }
+    });
+  }
+
+  var lastReportedHeight = 0;
+
+  function reportHeight() {
+    if (!inFrame || !document.body) return;
+
+    // Measure <body>'s own box, NOT documentElement.scrollHeight.
+    // scrollHeight is clamped to the frame's viewport height, so once the
+    // host grows the iframe to fit a long stage, scrollHeight can never
+    // report anything smaller again -- the frame would ratchet up to the
+    // tallest stage ever shown and keep a large blank gap on short ones.
+    // <body> has auto height (and `display: flow-root` in embedded mode, so
+    // child margins can't collapse out of the measurement), which tracks
+    // the real content height in both directions.
+    var height = Math.ceil(Math.max(
+      document.body.getBoundingClientRect().height,
+      document.body.offsetHeight
+    ));
+    if (height <= 0 || height === lastReportedHeight) return;
+    lastReportedHeight = height;
+    postToHost({ source: 'bylaws-wizard', type: 'height', height: height });
+  }
+
+  // Standalone: scroll normally. Framed: ask the host to bring the top of
+  // the iframe into view, since the content itself no longer scrolls.
+  // Suppressed for the initial showStage(0) -- a host page shouldn't jump to
+  // the wizard just because it finished loading.
+  var suppressScroll = true;
+
+  function scrollToTop() {
+    if (suppressScroll) return;
+    if (inFrame) {
+      postToHost({ source: 'bylaws-wizard', type: 'scrollToTop' });
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  if (inFrame) {
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(reportHeight).observe(document.body);
+    } else {
+      // Older browsers: cheap poll. Reporting is a no-op when unchanged.
+      window.setInterval(reportHeight, 500);
+    }
+    window.addEventListener('resize', reportHeight);
+    window.addEventListener('load', reportHeight);
+  }
 
   // ---- intro screen ----
 
@@ -33,7 +120,8 @@
   document.getElementById('start-btn').addEventListener('click', function () {
     introScreen.style.display = 'none';
     wizardLayout.style.display = '';
-    headerIntro.style.display = '';
+    // Absent in embed mode (index.php drops the standalone page header).
+    if (headerIntro) headerIntro.style.display = '';
     showStage(0);
   });
 
@@ -129,7 +217,8 @@
     stageCounter.textContent = 'שלב ' + (currentStage + 1) + ' מתוך ' + stages.length;
     progressText.textContent = 'שלב ' + (currentStage + 1) + ' מתוך ' + stages.length;
     progressFill.style.width = (((currentStage + 1) / stages.length) * 100) + '%';
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
+    reportHeight();
   }
 
   function stageIndexOf(element) {
@@ -190,6 +279,10 @@
       badge.textContent = missing === 0 ? '✓' : String(missing);
       badge.classList.toggle('done', missing === 0);
     });
+
+    // Showing/hiding questions changes the page height -- keep the host
+    // iframe in step even where ResizeObserver isn't available.
+    reportHeight();
   }
 
   form.addEventListener('input', refreshVisibility);
@@ -264,10 +357,37 @@
     return null;
   }
 
+  // Blob URL of the most recent generated document. Kept alive (rather than
+  // revoked straight after the automatic click) so the manual fallback link
+  // still works; revoked when the next generation replaces it.
+  var lastDocxUrl = null;
+
+  function offerDownload(blob) {
+    if (lastDocxUrl) URL.revokeObjectURL(lastDocxUrl);
+    lastDocxUrl = URL.createObjectURL(blob);
+
+    downloadLink.href = lastDocxUrl;
+    downloadFallback.style.display = '';
+
+    // Try the automatic download. In a sandboxed iframe without
+    // allow-downloads this is silently ignored, which is why the fallback
+    // link above is shown unconditionally rather than only on failure --
+    // there is no reliable event to detect the block.
+    var a = document.createElement('a');
+    a.href = lastDocxUrl;
+    a.download = 'takanon.docx';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    reportHeight();
+  }
+
   form.addEventListener('submit', function (evt) {
     evt.preventDefault();
     errorBox.style.display = 'none';
     errorBox.textContent = '';
+    downloadFallback.style.display = 'none';
 
     var invalid = firstInvalidField();
     if (invalid) {
@@ -295,16 +415,7 @@
         }
         return resp.blob();
       })
-      .then(function (blob) {
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url;
-        a.download = 'tikanon.docx';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-      })
+      .then(offerDownload)
       .catch(function (err) {
         errorBox.textContent = err.message;
         errorBox.style.display = '';
@@ -312,10 +423,14 @@
       .finally(function () {
         submitBtn.disabled = false;
         loadingBox.style.display = 'none';
+        reportHeight();
       });
   });
 
   initRepeaters();
   refreshVisibility();
   showStage(0);
+  // Everything from here on is user-initiated, so scrolling is wanted again.
+  suppressScroll = false;
+  reportHeight();
 })();

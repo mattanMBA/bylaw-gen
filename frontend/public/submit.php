@@ -82,6 +82,6 @@ if (!$result['ok']) {
 }
 
 header('Content-Type: application/vnd.openxmlformats-officedocument.wordprocessingml.document');
-header('Content-Disposition: attachment; filename="tikanon.docx"');
+header('Content-Disposition: attachment; filename="takanon.docx"');
 header('Content-Length: ' . strlen($result['docx']));
 echo $result['docx'];

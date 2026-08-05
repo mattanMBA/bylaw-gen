@@ -1,0 +1,40 @@
+# Runs the document-generation regression test on every push and PR.
+#
+# This is the check that catches the failure mode that matters most here: a
+# template or schema edit that leaves an unrendered {{ tag }} or a stray
+# "[...]" drafting note in a document a real user downloads. See
+# backend/tests/test_generate.py.
+name: tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Schema builds reproducibly
+        # schema.json is committed, so a stale one is a real (and easy) mistake.
+        run: |
+          python schema/build_schema.py
+          git diff --exit-code -- schema/schema.json
+
+      - name: Document generation regression test
+        working-directory: backend
+        run: python tests/test_generate.py
+
+      - name: PHP syntax check
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq php-cli
+          find frontend -name '*.php' -print0 | xargs -0 -n1 php -l

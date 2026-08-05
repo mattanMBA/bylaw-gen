@@ -1,7 +1,7 @@
 """Core rendering logic: validated answers -> a generated .docx.
 
 STATUS: works against the current proof-of-concept slice of
-template/tikanon_master.docx (chapter 2, part of chapter 4, chapter 44).
+template/takanon_master.docx (chapter 2, part of chapter 4, chapter 44).
 Most of the ~130 schema questions don't have a corresponding template tag
 yet -- see template/build_template.py's module docstring for what's tagged
 so far. Passing the full resolved-answers dict as the render context is
@@ -20,7 +20,7 @@ from schema_loader import load_schema
 from validators import resolve_answers
 
 DEFAULT_TEMPLATE_PATH = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "..", "template", "tikanon_master.docx"
+    os.path.dirname(os.path.abspath(__file__)), "..", "template", "takanon_master.docx"
 )
 
 

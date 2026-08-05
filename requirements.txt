@@ -1,0 +1,20 @@
+# Runtime dependencies for the generator service (backend/) and the
+# template/schema build scripts (template/, schema/).
+#
+#   pip install -r requirements.txt
+#
+# Lower bounds are the versions this was developed and tested against; the
+# regression test (backend/tests/test_generate.py) is the check to run after
+# bumping any of them.
+
+Flask>=3.1
+docxtpl>=0.20
+python-docx>=1.2
+PyYAML>=6.0
+
+# Production WSGI server. Not needed for local development
+# (`python backend/app.py` uses Flask's built-in server), but see
+# docs/INTEGRATION.md -- the deployed service must run behind this, with a
+# request timeout, because backend/app.py implements none of its own.
+gunicorn>=23.0 ; sys_platform != "win32"
+waitress>=3.0 ; sys_platform == "win32"

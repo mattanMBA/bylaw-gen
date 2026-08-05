@@ -1,4 +1,4 @@
-"""Builds template/tikanon_master.docx (the docxtpl-tagged template) from
+"""Builds template/takanon_master.docx (the docxtpl-tagged template) from
 the original source document, by applying targeted edits chapter by chapter.
 
 STATUS: all 44 chapters covered. Every chapter with schema questions
@@ -38,6 +38,18 @@ import docx
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from comments_xml import write_comments_part
+from cross_references import apply as apply_cross_references, build_clause_index
+from front_matter import tag_cover_and_notes, tag_footers
+from polish import (
+    configure_toc_field,
+    enable_field_update_on_open,
+    layout_chapters,
+    mark_chapter_outline_levels,
+    remove_page_breaks,
+    page_break_before_body,
+    remove_punctuation_only_paragraphs,
+    unify_text_formatting,
+)
 from edit_helpers import (
     append_comment_range_start,
     insert_paragraph_before,
@@ -46,13 +58,14 @@ from edit_helpers import (
     replace_all_in_paragraph,
     replace_in_paragraph,
     replace_regex_in_paragraph,
+    normalize_tag_runs,
     strip_brackets_and_blanks_everywhere,
     wrap_inline_conditional_comment,
 )
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE_DOCX = os.path.join(REPO_ROOT, "מישל אוחיון - התקנון המודולרי - יוני 2026.docx")
-OUTPUT_DOCX = os.path.join(REPO_ROOT, "template", "tikanon_master.docx")
+OUTPUT_DOCX = os.path.join(REPO_ROOT, "template", "takanon_master.docx")
 SCHEMA_JSON = os.path.join(REPO_ROOT, "schema", "schema.json")
 
 BLANK_RUN = r"_{3,}"
@@ -215,6 +228,15 @@ def tag_chapter_4_capital_amount(paras):
         'ה{{ additional_share_class_name }}").{% endif %}',
     )
 
+    # The no-par branch's own share-count blanks were never tagged, so the
+    # global sweep stripped them and the clause rendered with the number
+    # missing entirely ("הון המניות של החברה מורכב מ- מניות ללא ערך נקוב").
+    # Same digits-blank + words-blank collapse as the par branch above.
+    replace_in_paragraph(
+        paras[96],
+        "מ- ___________ [להשלים כמות בספרות] [להשלים כמות במילים] _________________ מניות ללא ערך נקוב",
+        "מ-{{ share_count }} מניות ללא ערך נקוב",
+    )
     replace_in_paragraph(
         paras[96],
         "(להלן : ״המניות הרגילות״) ול- _________ [להשלים כמות בספרות] ______________ [להשלים כמות במילים] מניות [להשלים סוג מניות נוסף אם וככל שקיים בחברה] (להלן: ״המניות ה__________״).",
@@ -269,7 +291,12 @@ def tag_chapter_6_capital_changes(paras):
     replace_in_paragraph(
         paras[115],
         "\t%",
-        "\t{% if capital_change_majority_type == 'ordinary' %}יותר מ-50{% else %}{{ capital_change_majority_custom_pct }}{% endif %}%",
+        # No leading tab: this paragraph defines an underscore-leader tab stop
+        # at 1952 twips, so keeping the source's tab made the filled-in value
+        # render after a long underscore line ("ברוב של ______יותר מ-50%") --
+        # the leader was the fill-in blank, and there's nothing to fill any
+        # more once the majority is substituted.
+        " {% if capital_change_majority_type == 'ordinary' %}יותר מ-50{% else %}{{ capital_change_majority_custom_pct }}{% endif %}%",
     )
 
     # p119: "...[ובכלל זה זכויות וטו הקבועות ב____]..." -- veto rights,
@@ -1158,6 +1185,11 @@ def tag_chapter_44_signature_table(document):
 
 
 def main():
+    # Diagnostics below include Hebrew clause text; the default Windows
+    # console encoding (cp1252) can't represent it.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
     document = docx.Document(SOURCE_DOCX)
     paras = document.paragraphs
 
@@ -1207,6 +1239,81 @@ def main():
     # isn't wired up yet, but this guarantees no raw bracket junk or
     # leftover fill-in-the-blank lines leak into a generated document.
     strip_brackets_and_blanks_everywhere(document)
+
+    # Cover title / drafting-notes block / footers -- these live in textboxes
+    # and separate footer parts, outside everything above (including the
+    # sweep), so they're handled last and separately. See front_matter.py.
+    titles, notes = tag_cover_and_notes(document)
+    footers = tag_footers(document)
+    if titles < 2 or notes < 2:
+        raise SystemExit(
+            f"front matter: expected 2 copies each of the cover title and notes block "
+            f"(mc:Choice + mc:Fallback), found titles={titles} notes={notes}"
+        )
+    print(f"front matter: {titles} cover title(s), {notes} notes block(s), {footers} footer line(s)")
+
+    # Internal clause references ("תקנה 24.1") -> real Word hyperlinks. Runs
+    # after the bracket sweep so stripped "[סעיפים 94 עד 96 לחוק]" citations
+    # can't be mistaken for clause references. See cross_references.py.
+    numbering_root = document.part.numbering_part.element
+    index_size, linked, missing, conditional = apply_cross_references(document, numbering_root)
+    print(f"cross-references: {index_size} clauses indexed, {linked} reference(s) linked")
+    if conditional:
+        print(f"  {len(set(conditional))} reference(s) left as plain text -- target clause is "
+              f"optional, so a link could point at a clause this document omits:")
+        for number, context in sorted(set(conditional)):
+            print(f"    תקנה {number}  in: {context.strip()[:55]}")
+    if missing:
+        print(f"  {len(set(missing))} reference(s) to a clause that does not exist anywhere "
+              f"(pre-existing defect in the source document):")
+        for number, context in sorted(set(missing)):
+            print(f"    תקנה {number}  in: {context.strip()[:55]}")
+
+    # Injected operative text otherwise keeps the blue/bold formatting of the
+    # drafting note it replaced; normalize it to body text. Must run after ALL
+    # tagging so it sees every injected run.
+    normalized = normalize_tag_runs(document)
+    print(f"formatting: normalized {normalized} injected run(s) to body text")
+
+    # Final presentation pass over the whole body: drop the master's drafting
+    # scaffolding (yellow alternative-wording highlights, red "mandatory"
+    # heading colour, blue law-reference colour) and make the font uniform --
+    # in particular set w:cs/w:szCs, which is what Hebrew actually renders
+    # with. Also removes the source's manual chapter page breaks, which land
+    # arbitrarily once optional clauses are gated out. See polish.py.
+    # All manual breaks go: chapter 1 gets pageBreakBefore below instead, which
+    # can't drift away from its heading the way a loose <w:br> run can.
+    removed_breaks, kept_breaks = remove_page_breaks(document, keep_first=False)
+    fmt = unify_text_formatting(document)
+    dots = remove_punctuation_only_paragraphs(document)
+    print(f"polish: removed {removed_breaks} page break(s), {dots} stray-punctuation line(s)")
+    print(f"polish: cleared {fmt['highlight']} highlight(s), {fmt['color']} colour(s); "
+          f"fixed {fmt['cs_font']} complex-script font(s), {fmt['size']} size value(s)")
+
+    # Chapter headings drive both the layout and Word's own TOC field. They're
+    # ordinary body-text paragraphs (no Heading style), so they're located via
+    # the clause index -- chapter headings are the entries whose number has no
+    # dot -- and given an outline level so the TOC field can find them.
+    chapter_index = build_clause_index(document, numbering_root)
+    chapters = [
+        chapter_index[key]
+        for key in sorted(
+            (k for k in chapter_index if k.isdigit()), key=int
+        )
+    ]
+    outlined = mark_chapter_outline_levels(chapters)
+    spaced, dropped_blanks = layout_chapters(document, chapters, page_break_first=True)
+    toc_ok = configure_toc_field(document)
+    # The cover's title/credit are floating textboxes, which don't push content
+    # down -- without this the TOC would render on top of the cover banner now
+    # that the manual break inside the cover block is gone.
+    page_break_before_body(document)
+    enable_field_update_on_open(document)
+    print(f"chapters: {outlined} heading(s) given an outline level, {spaced} spaced "
+          f"({dropped_blanks} ad-hoc blank line(s) removed), page break before chapter 1")
+    print(f"toc: field {'retargeted to chapter level and marked for refresh' if toc_ok else 'NOT FOUND'}")
+    if not toc_ok:
+        raise SystemExit("toc: no TOC field found in the document -- cannot make the TOC clickable")
 
     document.save(OUTPUT_DOCX)
 

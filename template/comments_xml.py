@@ -5,7 +5,7 @@ manipulates the OOXML package directly instead of fighting python-docx's
 internals for an unsupported feature.
 
 Called once by template/build_template.py after document.save(), to bake a
-fixed set of lawyer-review comment bodies into template/tikanon_master.docx.
+fixed set of lawyer-review comment bodies into template/takanon_master.docx.
 The comment ranges/references that point at these bodies are inserted at
 template-authoring time too (see edit_helpers.py's
 append_comment_range_start / prepend_comment_range_end /

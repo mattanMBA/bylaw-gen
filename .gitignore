@@ -12,3 +12,10 @@ frontend/storage/
 
 # Random QA runs (tests/random_run.py output)
 backend/tests/output/
+
+# Word lock files, left behind while a .docx is open in Word
+~$*.docx
+
+# OS cruft
+.DS_Store
+Thumbs.db

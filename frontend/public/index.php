@@ -5,11 +5,27 @@ require_once __DIR__ . '/../lib/SchemaLoader.php';
 require_once __DIR__ . '/../lib/FormRenderer.php';
 require_once __DIR__ . '/../lib/ChapterTitles.php';
 require_once __DIR__ . '/../lib/Stages.php';
+require_once __DIR__ . '/../lib/Embed.php';
+
+$configPath = __DIR__ . '/../config.php';
+if (is_file($configPath)) {
+    require_once $configPath;
+}
+
+// Must run before any output -- see lib/Embed.php and docs/INTEGRATION.md.
+Embed::sendFramingHeaders();
+
+// ?embed=1 drops the standalone page's own <h1> and page background, so the
+// wizard sits inside the host site's chrome instead of repeating a title the
+// host page already shows. Everything else is identical -- the embed is the
+// same page, not a second implementation.
+$embed = isset($_GET['embed']) && $_GET['embed'] !== '0';
 
 $questions = SchemaLoader::load();
 $groups = SchemaLoader::groupByChapter($questions);
 $stages = Stages::build($groups);
 $schemaJson = json_encode($questions, JSON_UNESCAPED_UNICODE);
+$frameTargetsJson = json_encode(Embed::messageTargets(), JSON_UNESCAPED_SLASHES);
 ?>
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
@@ -19,11 +35,13 @@ $schemaJson = json_encode($questions, JSON_UNESCAPED_UNICODE);
 <title>שאלון ליצירת תקנון חברה</title>
 <link rel="stylesheet" href="assets/rtl.css">
 </head>
-<body>
+<body class="<?= $embed ? 'embedded' : '' ?>">
+<?php if (!$embed): ?>
 <div class="page-header">
     <h1>שאלון ליצירת תקנון חברה מותאם אישית</h1>
     <p class="intro" id="header-intro" style="display:none">ענו על השאלות שלב אחר שלב כדי להפיק תקנון חברה מותאם. שדות המסומנים בכוכבית (*) הם חובה, וחלק מהשאלות יופיעו רק בהתאם לתשובות קודמות. ניתן לדלג בין השלבים בעזרת תוכן העניינים.</p>
 </div>
+<?php endif; ?>
 
 <div id="intro-screen" class="intro-screen">
     <div class="intro-card">
@@ -97,10 +115,20 @@ $schemaJson = json_encode($questions, JSON_UNESCAPED_UNICODE);
         </form>
 
         <div id="loading" class="loading" style="display:none">מפיק את התקנון, נא להמתין...</div>
+
+        <!-- Manual fallback. Some sites embed third-party content in a
+             sandboxed iframe, where the automatic download click is blocked
+             with no visible error; this link gives the user a way through.
+             See docs/INTEGRATION.md ("if the download does not start"). -->
+        <div id="download-fallback" class="download-fallback" style="display:none">
+            <p>התקנון הופק בהצלחה. אם ההורדה לא התחילה אוטומטית:</p>
+            <a id="download-link" class="nav-btn primary" download="takanon.docx" target="_blank" rel="noopener">הורדת התקנון (Word)</a>
+        </div>
     </div>
 </div>
 
 <script id="schema-data" type="application/json"><?= $schemaJson ?></script>
+<script id="frame-targets" type="application/json"><?= $frameTargetsJson ?></script>
 <script src="assets/wizard.js"></script>
 </body>
 </html>

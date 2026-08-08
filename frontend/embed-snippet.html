@@ -1,0 +1,57 @@
+<!-- =====================================================================
+     שאלון ליצירת תקנון חברה — embed snippet
+     ---------------------------------------------------------------------
+     Paste this whole block into the existing site, on the page that should
+     host the questionnaire (an "Embed HTML" / "Code Block" element, or
+     straight into the page's HTML).
+
+     Change ONE thing: the wizard's address. It appears twice below --
+     in the iframe `src` and in WIZARD_ORIGIN -- and the two must agree.
+
+     Full instructions, including per-platform notes:  docs/INTEGRATION.md
+     ================================================================== -->
+
+<div class="bylaws-embed" style="max-width:1100px;margin:0 auto;">
+  <iframe
+    id="bylaws-frame"
+    src="https://takanon.example.co.il/index.php?embed=1"
+    title="שאלון ליצירת תקנון חברה"
+    style="width:100%;height:900px;border:0;display:block;transition:height .2s ease;"
+  ></iframe>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // The wizard's origin: scheme + host only, no path, no trailing slash.
+  // Must match the iframe src above.
+  var WIZARD_ORIGIN = 'https://takanon.example.co.il';
+
+  var frame = document.getElementById('bylaws-frame');
+  if (!frame) return;
+
+  window.addEventListener('message', function (event) {
+    // Only ever act on messages from the wizard itself.
+    if (event.origin !== WIZARD_ORIGIN) return;
+
+    var msg = event.data;
+    if (!msg || msg.source !== 'bylaws-wizard') return;
+
+    if (msg.type === 'height' && typeof msg.height === 'number') {
+      // The form grows and shrinks as conditional questions appear, so the
+      // frame is resized to match instead of scrolling internally.
+      // Clamped so a bad value can't collapse or balloon the page.
+      frame.style.height = Math.max(400, Math.min(msg.height, 20000)) + 'px';
+      return;
+    }
+
+    if (msg.type === 'scrollToTop') {
+      // The wizard moved to another step. Since the frame has no scrollbar
+      // of its own, bring the top of the frame into view on this page.
+      var top = frame.getBoundingClientRect().top + window.pageYOffset - 20;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+  });
+})();
+</script>

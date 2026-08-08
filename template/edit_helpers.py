@@ -4,7 +4,7 @@ source .docx while avoiding Word's run-splitting problem: a {{ tag }} or
 breaks. See docs/architecture.md section 1.
 
 These are used by template/build_template.py, which produces
-template/tikanon_master.docx from the original source document.
+template/takanon_master.docx from the original source document.
 """
 import copy
 import re
@@ -78,6 +78,56 @@ def replace_regex_in_paragraph(paragraph, pattern, new, count=1):
         _replace_span(paragraph, m.start(), m.end(), new)
         done += 1
     return done
+
+
+def split_out_span(paragraph, start, end):
+    """Isolates the character span [start, end) of a paragraph's combined text
+    into its own single run, without changing any text, and returns that run.
+
+    Needed because a phrase like "תקנה 6.1" is routinely split across runs by
+    Word, so a match found on the paragraph's concatenated text cannot be
+    wrapped (in a hyperlink, say) until it occupies exactly one run. The
+    surrounding text is preserved in sibling runs that keep the original
+    formatting.
+    """
+    runs = paragraph.runs
+    full_text = "".join(r.text or "" for r in runs)
+    if not (0 <= start < end <= len(full_text)):
+        raise ValueError(f"span ({start},{end}) outside paragraph text of length {len(full_text)}")
+
+    middle_text = full_text[start:end]
+    _replace_span(paragraph, start, end, middle_text)
+
+    # _replace_span collapses the span into one run that now also holds
+    # whatever prefix/suffix shared those runs; split that run three ways.
+    runs = paragraph.runs
+    pos = 0
+    host = None
+    for r in runs:
+        length = len(r.text or "")
+        if pos <= start < pos + length:
+            host = (r, pos)
+            break
+        pos += length
+    if host is None:
+        raise ValueError("could not locate collapsed run")
+
+    run, run_start = host
+    text = run.text or ""
+    local_start = start - run_start
+    local_end = local_start + len(middle_text)
+    before, middle, after = text[:local_start], text[local_start:local_end], text[local_end:]
+
+    run.text = middle
+    if before:
+        pre = paragraph.add_run(before)
+        _copy_run_format(run, pre)
+        run._r.addprevious(pre._r)
+    if after:
+        post = paragraph.add_run(after)
+        _copy_run_format(run, post)
+        run._r.addnext(post._r)
+    return run
 
 
 def set_paragraph_text(paragraph, new_text):
@@ -168,6 +218,107 @@ def strip_brackets_and_blanks_everywhere(document):
 
     for p in to_remove:
         remove_paragraph(p)
+
+
+# --- Injected-text formatting normalization ---------------------------------
+#
+# Most of our operative text is injected by replacing a drafting-note bracket
+# in place, which reuses the run that held the note -- and in the source those
+# notes are styled blue (1F4E79) and often bold, to stand out to the lawyer
+# editing the master. The result is that a user's own answer renders blue and
+# bold instead of as ordinary body text. Paragraphs we create from scratch
+# have the opposite problem: insert_paragraph_before(..., style="Normal")
+# produces runs with no explicit font at all, so they fall back to the
+# document default rather than the David 12pt the body uses.
+#
+# The fix keys off a property only our own runs have: containing a Jinja tag.
+# Genuinely-bold source text (defined terms like "המניות", "החלטה ברוב רגיל")
+# never contains one, so it is left untouched.
+
+BODY_FONT_NAME = "David"
+BODY_FONT_SIZE_HALFPOINTS = "24"  # w:sz is in half-points -> 12pt
+_TAG_RE = re.compile(r"\{\{|\{%")
+
+
+def _rPr(run, create=False):
+    rPr = run._r.find(qn("w:rPr"))
+    if rPr is None and create:
+        rPr = run._r.makeelement(qn("w:rPr"), {})
+        run._r.insert(0, rPr)
+    return rPr
+
+
+def _font_of(run):
+    """(name, size_halfpoints) explicitly set on a run, or (None, None)."""
+    rPr = _rPr(run)
+    if rPr is None:
+        return None, None
+    rFonts = rPr.find(qn("w:rFonts"))
+    name = rFonts.get(qn("w:cs")) or rFonts.get(qn("w:ascii")) if rFonts is not None else None
+    sz = rPr.find(qn("w:sz"))
+    return name, (sz.get(qn("w:val")) if sz is not None else None)
+
+
+def _apply_body_format(run, name, size):
+    """Clears the drafting-note styling (colour + bold, including the complex-
+    script bold Hebrew actually uses) and ensures an explicit font/size so the
+    run doesn't inherit the document default.
+    """
+    rPr = _rPr(run, create=True)
+    for tag in ("w:color", "w:b", "w:bCs", "w:highlight"):
+        for el in rPr.findall(qn(tag)):
+            rPr.remove(el)
+
+    rFonts = rPr.find(qn("w:rFonts"))
+    if rFonts is None:
+        rFonts = rPr.makeelement(qn("w:rFonts"), {})
+        rPr.insert(0, rFonts)
+    for attr in ("w:ascii", "w:hAnsi", "w:cs"):
+        if not rFonts.get(qn(attr)):
+            rFonts.set(qn(attr), name or BODY_FONT_NAME)
+
+    if rPr.find(qn("w:sz")) is None:
+        for attr, tag in (("w:sz", "w:sz"), ("w:szCs", "w:szCs")):
+            el = rPr.makeelement(qn(tag), {qn("w:val"): size or BODY_FONT_SIZE_HALFPOINTS})
+            rPr.append(el)
+
+
+def normalize_tag_runs(document):
+    """Normalizes every run containing a Jinja tag to body-text formatting,
+    across body paragraphs and table cells. Font/size are taken from a
+    tag-free sibling run in the same paragraph when there is one (so a run
+    inside e.g. the transfer-deed form keeps that form's font), falling back
+    to David 12pt.
+
+    Returns the number of runs adjusted.
+    """
+    count = 0
+
+    def handle(paragraph):
+        nonlocal count
+        runs = paragraph.runs
+        tagged = [r for r in runs if _TAG_RE.search(r.text or "")]
+        if not tagged:
+            return
+        donor_name = donor_size = None
+        for r in runs:
+            if _TAG_RE.search(r.text or "") or not (r.text or "").strip():
+                continue
+            n, s = _font_of(r)
+            donor_name = donor_name or n
+            donor_size = donor_size or s
+        for r in tagged:
+            _apply_body_format(r, donor_name, donor_size)
+            count += 1
+
+    for p in document.paragraphs:
+        handle(p)
+    for table in document.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                for p in cell.paragraphs:
+                    handle(p)
+    return count
 
 
 # --- Lawyer-review comment ranges -------------------------------------------

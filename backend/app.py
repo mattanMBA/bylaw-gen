@@ -72,7 +72,7 @@ def generate_document():
         buf,
         mimetype="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         as_attachment=True,
-        download_name="tikanon.docx",
+        download_name="takanon.docx",
     )
 
 

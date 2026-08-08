@@ -327,6 +327,33 @@ input[type=text]:focus, input[type=number]:focus, select:focus, textarea:focus {
 
 .loading { margin-top: 1rem; color: var(--text-soft); }
 
+.download-fallback {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: #e6f3e6;
+  border: 1px solid #bfe0bf;
+  border-radius: 8px;
+}
+.download-fallback p { margin: 0 0 0.75rem; color: var(--good); font-weight: 600; }
+.download-fallback a { display: inline-block; text-decoration: none; }
+
+/* ---- embedded mode (index.php?embed=1, inside a host site's iframe) ----
+   The host page supplies the surrounding background, width and padding, so
+   the wizard drops its own page framing and lets the iframe be the canvas.
+   Height is reported to the host by wizard.js -- nothing here may introduce
+   an internal scrollbar, hence the transparent, unpadded body. */
+
+body.embedded {
+  background: transparent;
+  padding: 0;
+  /* flow-root, so child margins can't collapse out through <body> --
+     wizard.js measures body's box to tell the host how tall to make the
+     iframe, and a collapsed margin there would clip the content. */
+  display: flow-root;
+}
+body.embedded .wizard-layout,
+body.embedded .intro-screen { max-width: none; }
+
 /* ---- responsive: TOC moves above the form ---- */
 
 @media (max-width: 900px) {
